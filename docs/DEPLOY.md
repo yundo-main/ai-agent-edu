@@ -23,7 +23,7 @@ Supabase 값이 없어도 사이트는 뜬다 (로그인만 꺼지고 진도는 
    | `NEXT_PUBLIC_SUPABASE_URL` | Project URL |
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | anon public 키 |
 
-   **service_role 키는 넣지 않는다.** anon 키는 브라우저에 공개되는 키이고, 데이터 보호는 RLS가 한다.
+   anon 키는 브라우저에 공개되는 키이고, 데이터 보호는 RLS가 한다. **service_role 키는 지금 넣지 않는다.** AI 튜터(5단계)를 붙일 때만 `SUPABASE_SERVICE_ROLE_KEY`(`NEXT_PUBLIC_` 접두사 없이, 서버 전용)로 추가한다.
 4. Supabase → **Authentication → URL Configuration**
    - Site URL: `https://<프로젝트>.vercel.app`
    - Redirect URLs: `https://<프로젝트>.vercel.app/auth/callback`, `http://localhost:3000/auth/callback`
