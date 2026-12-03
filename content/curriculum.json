@@ -1,5 +1,5 @@
 {
-  "title": "[서비스명]",
+  "title": "Agent-edu",
   "topic": "에이전트 엔지니어링",
   "tagline": "LangChain·LangGraph로 에이전트를 만들고, Harness·MCP·Skills로 통제·연결·확장하는 실습 과정. 슬라이드로 개념을 잡고, 코드를 직접 돌려 보고, 퀴즈로 확인해요.",
   "phases": [
