@@ -15,7 +15,7 @@ Supabase 값이 없어도 사이트는 뜬다 (로그인만 꺼지고 진도는 
 ## 2. 로그인 켜기 (Supabase)
 
 1. [supabase.com](https://supabase.com)에서 프로젝트를 만든다.
-2. **SQL Editor**에서 `supabase/migrations/0001_progress.sql`을 실행한다 (테이블 + RLS).
+2. **SQL Editor**에서 `supabase/migrations/0001_progress.sql` → `0002_profiles_quiz_tutor.sql` 순서로 실행한다 (구조: `docs/DB.md`).
 3. Vercel → 프로젝트 → **Settings → Environment Variables**에 두 값을 넣는다 (Production · Preview 모두 체크).
 
    | 이름 | 값 (Supabase → Project Settings → API) |

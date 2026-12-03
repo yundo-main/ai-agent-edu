@@ -26,7 +26,7 @@
 > Vercel 배포 환경은 `docs/DEPLOY.md`를 따른다. 아래는 로컬 개발 기준이다.
 
 1. [supabase.com](https://supabase.com)에서 프로젝트를 만든다.
-2. **SQL Editor**에서 `supabase/migrations/0001_progress.sql` 내용을 실행한다 (테이블 + RLS).
+2. **SQL Editor**에서 `supabase/migrations/`의 파일을 번호 순서대로 실행한다 (`0001` → `0002`). 테이블 구조는 `docs/DB.md`.
 3. **Project Settings → API**에서 값을 복사해 `.env.local`에 넣는다.
    ```bash
    cp .env.example .env.local

@@ -44,4 +44,4 @@ npm run check-content
 - [x] 4단계: 콘텐츠 채우기 — 29개 레슨 본문(학습 목표·개념·코드 흐름·실행·결과), 전 레슨 객관식 퀴즈, 과정 소개·예상 시간
 - [ ] 5단계: AI 튜터
 
-배포: Vercel — `docs/DEPLOY.md`
+배포: Vercel — `docs/DEPLOY.md` · DB 구조: `docs/DB.md`
