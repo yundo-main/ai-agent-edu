@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1995" width="1120" height="1995" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .code { font-family: 'SF Mono', Menlo, Consolas, 'D2Coding', monospace; font-size: 11px; fill: #1e293b; white-space: pre; }
+      .hdr  { font-size: 11px; fill: #64748b; }
+      .str  { fill: #b45309; }
+      .cls  { fill: #0369a1; }
+      .cmt  { fill: #64748b; }
+      .kw   { fill: #be185d; }
+      .ttlL { font-size: 14px; font-weight: 600; fill: #1e293b; }
+      .subL { font-size: 11px; fill: #64748b; }
+      .lbl  { font-size: 12px; fill: #64748b; text-anchor: middle; }
+      .bx   { font-size: 12px; font-weight: 600; fill: #1e293b; text-anchor: middle; }
+      .bs   { font-size: 10.5px; fill: #64748b; text-anchor: middle; }
+      .ok   { fill: #15803d; font-weight: 600; }
+      .ng   { fill: #b91c1c; font-weight: 600; }
+    </style>
+  </defs>
+  <rect width="1120" height="1995" fill="#ffffff"/>
+
+  <!-- ===== 실행 명령 ===== -->
+  <rect x="40" y="18" width="330" height="34" rx="17" fill="#0f172a"/>
+  <text class="code" x="205" y="40" style="text-anchor:middle;fill:#e2e8f0;font-size:12px">$ python risk_summary.py</text>
+  <text class="subL" x="386" y="40">입력: 보안 점검 문장(SECURITY_NOTE, L68) → 출력: RiskSummary JSON</text>
+  <line x1="205" y1="52" x2="205" y2="78" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ===== 단계 노드 ===== -->
+  <g stroke-width="1.5">
+    <rect x="40" y="80"  width="980" height="54" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+    <rect x="40" y="160" width="980" height="54" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <rect x="40" y="240" width="980" height="54" rx="10" fill="#fef2f2" stroke="#ef4444"/>
+    <rect x="40" y="482" width="980" height="54" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="40" y="774" width="980" height="54" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <rect x="40" y="854" width="980" height="54" rx="10" fill="#fce7f3" stroke="#db2777"/>
+  </g>
+
+  <text class="ttlL" x="56" y="104">① 응답 계약 정의 (L60–64)</text>
+  <text class="subL" x="56" y="122">Literal로 허용값 제한 · Field로 각 필드 의미를 모델에 설명</text>
+  <text class="code" x="1004" y="112" style="text-anchor:end">risk_level: <tspan class="cls">Literal</tspan>[<tspan class="str">"low"</tspan>, <tspan class="str">"medium"</tspan>, <tspan class="str">"high"</tspan>]</text>
+
+  <text class="ttlL" x="56" y="184">② 파서 생성 (L221)</text>
+  <text class="subL" x="56" y="202">스키마로 모델 출력(문자열)을 객체로 변환·검증하는 파서</text>
+  <text class="code" x="1004" y="192" style="text-anchor:end">parser = <tspan class="cls">PydanticOutputParser</tspan>(pydantic_object=RiskSummary)</text>
+
+  <text class="ttlL" x="56" y="264">③ 실패 사례 재현 (L73–91, 호출 L224)</text>
+  <text class="subL" x="56" y="282">모델 호출 없음 · API 키 불필요 — 잘못된 출력을 파서에 직접 넣어 확인</text>
+  <text class="code" x="1004" y="272" style="text-anchor:end">parser.parse(raw)  <tspan class="cmt">→ 통과 / OutputParserException</tspan></text>
+
+  <text class="ttlL" x="56" y="506">④ 모델 호출 + 재시도 (L99–126)</text>
+  <text class="subL" x="56" y="524">형식 오류가 나면 오류 내용을 알려 주며 다시 요청 · 반드시 횟수 제한</text>
+  <text class="code" x="1004" y="514" style="text-anchor:end">run_with_retry(llm, parser, SECURITY_NOTE, max_retries=<tspan class="str">2</tspan>)</text>
+
+  <text class="ttlL" x="56" y="798">⑤ with_structured_output (L242–254)</text>
+  <text class="subL" x="56" y="816">모델 기능으로 형식 강제 · 파서와 재시도 코드가 필요 없음</text>
+  <text class="code" x="1004" y="806" style="text-anchor:end">llm.with_structured_output(RiskSummary)</text>
+
+  <text class="ttlL" x="56" y="878">⑥ 응답 계약 출력 (L257–260)</text>
+  <text class="subL" x="56" y="896">프론트엔드 · 백엔드 · LLM 체인이 함께 참고하는 JSON Schema</text>
+  <text class="code" x="1004" y="886" style="text-anchor:end">RiskSummary.model_json_schema()</text>
+
+  <g stroke="#64748b" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="530" y1="134" x2="530" y2="158"/>
+    <line x1="530" y1="214" x2="530" y2="238"/>
+    <line x1="530" y1="466" x2="530" y2="480"/>
+    <line x1="530" y1="748" x2="530" y2="772"/>
+    <line x1="530" y1="828" x2="530" y2="852"/>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4">
+    <line x1="530" y1="294" x2="530" y2="306"/>
+    <line x1="530" y1="536" x2="530" y2="548"/>
+  </g>
+
+  <!-- ===== ③ 상세: 실패 사례 표 ===== -->
+  <rect x="40" y="306" width="980" height="160" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="hdr" x="56" y="326" style="font-weight:600">실패 사례</text>
+  <text class="hdr" x="470" y="326" style="font-weight:600">걸러내는 검증</text>
+  <text class="hdr" x="900" y="326" style="font-weight:600">결과</text>
+  <line x1="56" y1="334" x2="1004" y2="334" stroke="#e2e8f0"/>
+  <g class="subL" style="font-size:12px;fill:#1e293b">
+    <text x="56" y="355">정상 응답</text>
+    <text x="56" y="379">JSON 앞뒤에 설명문이 붙음</text>
+    <text x="56" y="403">필수 키 누락 (recommended_action 없음)</text>
+    <text x="56" y="427">허용값 밖 (risk_level = critical)</text>
+    <text x="56" y="451">타입 오류 (title 이 숫자 123)</text>
+  </g>
+  <g class="subL" style="font-size:12px">
+    <text x="470" y="355">—</text>
+    <text x="470" y="379">JSON 형식 파싱</text>
+    <text x="470" y="403">필수 필드 검증 (required)</text>
+    <text x="470" y="427">Literal 허용값 검증</text>
+    <text x="470" y="451">str 타입 검증</text>
+  </g>
+  <g style="font-size:12px">
+    <text class="ok" x="900" y="355">통과</text>
+    <text class="ng" x="900" y="379">거부</text>
+    <text class="ng" x="900" y="403">거부</text>
+    <text class="ng" x="900" y="427">거부</text>
+    <text class="ng" x="900" y="451">거부</text>
+  </g>
+
+  <!-- ===== ④ 상세: 재시도 루프 ===== -->
+  <rect x="40" y="548" width="980" height="200" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="hdr" x="56" y="568">재시도 루프 (L110–126): 최초 1회 + 재시도 max_retries(2)회 = 최대 3번 호출 — 한도에 도달하면 멈추고 호출한 쪽이 대체 처리</text>
+
+  <g stroke-width="1.5">
+    <rect x="60"  y="600" width="200" height="44" rx="8" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="310" y="600" width="200" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+    <polygon points="640,592 700,622 640,652 580,622" fill="#ffffff" stroke="#64748b"/>
+    <rect x="770" y="600" width="230" height="44" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <polygon points="640,662 710,692 640,722 570,692" fill="#ffffff" stroke="#64748b"/>
+    <rect x="770" y="670" width="230" height="44" rx="8" fill="#fef2f2" stroke="#ef4444"/>
+    <rect x="310" y="670" width="200" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+  </g>
+  <text class="bx" x="160" y="620">llm.invoke(messages)</text><text class="bs" x="160" y="635">L111 · 실제 모델 호출</text>
+  <text class="bx" x="410" y="620">parser.parse(raw)</text><text class="bs" x="410" y="635">L113 · 형식 검증</text>
+  <text class="bx" x="640" y="626">검증 통과?</text>
+  <text class="bx" x="885" y="620">return (결과, 재시도 횟수)</text><text class="bs" x="885" y="635">L113 · 성공</text>
+  <text class="bx" x="640" y="696">한도 도달?</text>
+  <text class="bx" x="885" y="690">break → raise last_error</text><text class="bs" x="885" y="705">L116–126 · 호출자가 대체 처리</text>
+  <text class="bx" x="410" y="688">messages += 이전 답변 + 오류 내용</text><text class="bs" x="410" y="703">L122–125 · 수정 요청</text>
+
+  <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <line x1="260" y1="622" x2="308" y2="622"/>
+    <line x1="510" y1="622" x2="578" y2="622"/>
+    <line x1="700" y1="622" x2="768" y2="622"/>
+    <line x1="640" y1="652" x2="640" y2="660"/>
+    <line x1="710" y1="692" x2="768" y2="692"/>
+    <line x1="570" y1="692" x2="512" y2="692"/>
+    <path d="M310,692 H160 V646"/>
+  </g>
+  <text class="lbl" x="734" y="614" style="fill:#15803d">예</text>
+  <text class="lbl" x="660" y="660" style="font-size:11px">아니오</text>
+  <text class="lbl" x="739" y="684" style="fill:#b91c1c">예</text>
+  <text class="lbl" x="541" y="684" style="font-size:11px">아니오</text>
+  <text class="lbl" x="235" y="708" style="font-size:11px">다시 요청</text>
+
+  <!-- ===== ⑦ 보안 / ⑧ Tool 노드 ===== -->
+  <g stroke-width="1.5">
+    <rect x="40" y="934"  width="980" height="54" rx="10" fill="#ffedd5" stroke="#ea580c"/>
+    <rect x="40" y="1150" width="980" height="54" rx="10" fill="#e0e7ff" stroke="#4f46e5"/>
+  </g>
+  <line x1="530" y1="908" x2="530" y2="932" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text class="ttlL" x="56" y="958">⑦ 보안: 모델 출력은 신뢰할 수 없는 입력 (L129–158, 호출 L263)</text>
+  <text class="subL" x="56" y="976">프롬프트 인젝션 등으로 조작될 수 있음 · 검증을 통과한 값만 사용 · 모델 호출 없음</text>
+  <text class="code" x="1004" y="966" style="text-anchor:end">StrictRiskSummary.model_validate(data)</text>
+
+  <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4">
+    <line x1="530" y1="988" x2="530" y2="1000"/>
+  </g>
+  <rect x="40" y="1000" width="980" height="124" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="hdr" x="56" y="1020" style="font-weight:600">조작된 출력 사례</text>
+  <text class="hdr" x="500" y="1020" style="font-weight:600">걸러내는 검증</text>
+  <text class="hdr" x="900" y="1020" style="font-weight:600">결과</text>
+  <line x1="56" y1="1028" x2="1004" y2="1028" stroke="#e2e8f0"/>
+  <g class="subL" style="font-size:12px;fill:#1e293b">
+    <text x="56" y="1048">인젝션: 위험도 자리에 명령문이 섞임</text>
+    <text x="56" y="1070">인젝션: 스키마에 없는 필드가 끼어듦 (run_command)</text>
+    <text x="56" y="1092">형식은 맞지만 내용이 조작됨 (high → low)</text>
+  </g>
+  <g class="subL" style="font-size:12px">
+    <text x="500" y="1048">Literal 허용값 (literal_error)</text>
+    <text x="500" y="1070">extra="forbid" (extra_forbidden)</text>
+    <text x="500" y="1092">형식만 검증하므로 잡지 못함</text>
+  </g>
+  <g style="font-size:12px">
+    <text class="ng" x="900" y="1048">거부</text>
+    <text class="ng" x="900" y="1070">거부</text>
+    <text x="900" y="1092" style="fill:#c2410c;font-weight:600">통과 (주의)</text>
+  </g>
+  <text class="subL" x="56" y="1114" style="fill:#c2410c">※ 스키마 검증은 형식만 보장합니다. 값의 사실 여부는 업무 규칙(예: MFA 꺼짐이면 최소 medium)이나 사람 검토로 따로 확인해야 합니다.</text>
+
+  <line x1="530" y1="1124" x2="530" y2="1148" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text class="ttlL" x="56" y="1174">⑧ Tool 입력 스키마 vs 출력 스키마 (L161–215, 호출 L266)</text>
+  <text class="subL" x="56" y="1192">입력 = 모델이 요청할 수 있는 범위(좁게) · 출력 = 받는 쪽이 필요한 필드만 · 모델 호출 없음</text>
+  <text class="code" x="1004" y="1182" style="text-anchor:end">StructuredTool.from_function(func=run_scan, args_schema=ScanRequest)</text>
+
+  <line x1="530" y1="1204" x2="530" y2="1216" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="40" y="1216" width="980" height="206" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+
+  <rect x="56" y="1230" width="470" height="104" rx="8" fill="#ffffff" stroke="#4f46e5"/>
+  <text class="hdr" x="70" y="1248" style="font-weight:600">입력 스키마 ScanRequest (L168–171) — 모델이 요청할 수 있는 범위</text>
+  <line x1="70" y1="1256" x2="512" y2="1256" stroke="#e2e8f0"/>
+  <text class="code" x="70" y="1274">host: str   <tspan class="cmt"># pattern=^[a-z0-9.-]{1,50}$ 로 제한</tspan></text>
+  <text class="code" x="70" y="1290">check: <tspan class="cls">Literal</tspan>[<tspan class="str">"password_age"</tspan>, <tspan class="str">"mfa_status"</tspan>]</text>
+  <text class="code cmt" x="70" y="1308"># 허용된 점검 항목만 · 자유 형식 명령 문자열은 받지 않음</text>
+  <text class="code cmt" x="70" y="1324"># → 최소 권한: 모델이 조작되어도 범위 밖 요청은 실행 전 거부</text>
+
+  <rect x="538" y="1230" width="470" height="104" rx="8" fill="#ffffff" stroke="#16a34a"/>
+  <text class="hdr" x="552" y="1248" style="font-weight:600">출력 스키마 ScanResult (L173–176) — 받는 쪽에 줄 정보</text>
+  <line x1="552" y1="1256" x2="994" y2="1256" stroke="#e2e8f0"/>
+  <text class="code" x="552" y="1274">check: str</text>
+  <text class="code" x="552" y="1290">risk_level: <tspan class="cls">Literal</tspan>[<tspan class="str">"low"</tspan>, <tspan class="str">"medium"</tspan>, <tspan class="str">"high"</tspan>]</text>
+  <text class="code" x="552" y="1306">summary: str</text>
+  <text class="code cmt" x="552" y="1324"># 필요한 필드만 · 원본 로그·계정명·경로 등 내부 정보는 담지 않음</text>
+
+  <line x1="56" y1="1344" x2="1004" y2="1344" stroke="#e2e8f0"/>
+  <g class="subL" style="font-size:12px;fill:#1e293b">
+    <text x="56" y="1364">정상 요청 (host=web-01, check=mfa_status)</text>
+    <text x="56" y="1386">허용되지 않은 점검 항목 (check="rm -rf /")</text>
+    <text x="56" y="1408">호스트에 명령 삽입 (host="web-01; cat /etc/passwd")</text>
+  </g>
+  <g style="font-size:12px">
+    <text class="ok" x="440" y="1364">통과</text>
+    <text class="ng" x="440" y="1386">거부</text>
+    <text class="ng" x="440" y="1408">거부</text>
+  </g>
+  <g class="subL" style="font-size:12px">
+    <text x="490" y="1364">{ check, risk_level: high, summary: 다단계 인증(MFA)이 꺼져 있습니다. }</text>
+    <text x="490" y="1386">ValidationError — 도구 함수(run_scan)가 실행되기 전에 차단</text>
+    <text x="490" y="1408">ValidationError — 도구 함수(run_scan)가 실행되기 전에 차단</text>
+  </g>
+
+  <!-- ===== 실행 결과 ===== -->
+  <text class="hdr" x="40" y="1452" style="font-size:12px">[실행 결과] python risk_summary.py — Gemini 정상 응답 (발췌)</text>
+  <rect x="40" y="1462" width="980" height="236" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="code cmt" x="56" y="1484" xml:space="preserve">입력: '관리자 계정의 비밀번호가 90일째 변경되지 않았고, 다단계 인증(MFA)도 꺼져 있습니다.'</text>
+  <text class="code" x="56" y="1506" xml:space="preserve">[2] 실패 사례 5건 → 정상 응답만 통과, 나머지 4건 거부</text>
+  <text class="code" x="56" y="1528" xml:space="preserve">[3] 파서 + 재시도 → 결과 타입 RiskSummary (재시도 0회)</text>
+  <text class="code" x="56" y="1544" xml:space="preserve">      title              : 관리자 계정 비밀번호 및 다단계 인증(MFA) 설정 미흡</text>
+  <text class="code" x="56" y="1560" xml:space="preserve">      risk_level         : <tspan class="str">high</tspan></text>
+  <text class="code" x="56" y="1576" xml:space="preserve">      recommended_action : 관리자 계정의 비밀번호를 즉시 변경하고 … MFA를 활성화하고 필수로 설정하십시오.</text>
+  <text class="code" x="56" y="1598" xml:space="preserve">[4] with_structured_output → RiskSummary / 위험도: <tspan class="str">high</tspan></text>
+  <text class="code" x="56" y="1620" xml:space="preserve">[6] 보안 → 인젝션 2건 거부(literal_error, extra_forbidden) · 내용 조작(high→low)은 통과</text>
+  <text class="code" x="56" y="1642" xml:space="preserve">[7] Tool → 정상 요청 통과 · 허용 밖 점검 항목, 명령 삽입은 ValidationError로 거부</text>
+  <text class="code cmt" x="56" y="1668" xml:space="preserve">[재시도 경로 확인 · 가짜 모델] 1회 실패 후 성공(재시도 1회) / 계속 실패하면 3번 호출 후 중단</text>
+  <text class="code cmt" x="56" y="1686" xml:space="preserve"># 실제 모델은 두 방식 모두 첫 시도에 통과해 재시도가 발동하지 않았고, 응답 내용은 실행할 때마다 달라질 수 있음</text>
+
+  <!-- ===== 자기점검 질문 ↔ 코드 위치 ===== -->
+  <text class="hdr" x="40" y="1728" style="font-size:12px">[자기점검 질문] 이 소스코드로 답할 수 있는 내용과 위치</text>
+  <rect x="40" y="1738" width="980" height="196" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="hdr" x="56" y="1758" style="font-weight:600">질문</text>
+  <text class="hdr" x="330" y="1758" style="font-weight:600">코드로 확인되는 답</text>
+  <text class="hdr" x="880" y="1758" style="font-weight:600">위치</text>
+  <line x1="56" y1="1766" x2="1004" y2="1766" stroke="#e2e8f0"/>
+  <g style="font-size:12px;fill:#1e293b">
+    <text x="56" y="1788">Q1. JSON 출력 지시만으로 충분하지 않은 이유?</text>
+    <text x="56" y="1828">Q2. 구조화 출력 검증은 보안과 어떤 관련?</text>
+    <text x="56" y="1868">Q3. Retry를 무제한 반복하면 어떤 문제?</text>
+    <text x="56" y="1908">Q4. Tool 입력/출력 스키마는 어떻게 다르게?</text>
+  </g>
+  <g class="subL" style="font-size:12px;fill:#334155">
+    <text x="330" y="1784">지시를 해도 설명문 · 키 누락 · 허용값 이탈 · 타입 오류가 생길 수 있고,</text>
+    <text x="330" y="1800">검증이 없으면 그대로 통과 → 스키마 검증이 필요</text>
+    <text x="330" y="1824">모델 출력은 조작될 수 있는 외부 입력 → 스키마 검증이 방어선</text>
+    <text x="330" y="1840">(단, 형식만 보장하므로 값의 사실 여부는 별도 확인)</text>
+    <text x="330" y="1864">같은 오류가 반복되면 비용 · 지연 · 호출량이 계속 늘고 장애가 커짐</text>
+    <text x="330" y="1880">→ max_retries로 횟수 제한, 한도 초과 시 호출한 쪽이 대체 처리</text>
+    <text x="330" y="1904">입력: 허용 범위를 좁게(최소 권한) · 출력: 필요한 필드만(내부 정보 금지)</text>
+    <text x="330" y="1920">→ 입력은 실행 전 검증으로 차단, 출력은 받는 쪽과의 계약</text>
+  </g>
+  <g style="font-size:12px;fill:#0369a1;font-weight:600">
+    <text x="880" y="1788">③ L73–91</text>
+    <text x="880" y="1828">⑦ L129–158</text>
+    <text x="880" y="1868">④ L99–126</text>
+    <text x="880" y="1908">⑧ L161–215</text>
+  </g>
+  <g stroke="#e2e8f0">
+    <line x1="56" y1="1806" x2="1004" y2="1806"/>
+    <line x1="56" y1="1846" x2="1004" y2="1846"/>
+    <line x1="56" y1="1886" x2="1004" y2="1886"/>
+  </g>
+
+  <!-- ===== 범례 ===== -->
+  <text class="hdr" x="40" y="1962">JSON 출력 지시만으로는 설명문 · 필수 키 누락 · 허용값 이탈 · 타입 오류를 막을 수 없으므로, 스키마 검증으로 응답 계약을 코드가 강제합니다.</text>
+  <text class="hdr" x="40" y="1978">재시도를 무제한으로 두면 같은 오류가 반복될 때 비용 · 지연 · 장애가 커지므로 횟수 제한(max_retries)이 필수입니다.</text>
+</svg>

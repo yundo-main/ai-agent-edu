@@ -1,0 +1,25 @@
+{
+  "source": "agent-harness/02_hitl",
+  "subtitle": "risk_check · 사람 승인",
+  "run": "cd 02_hitl && python3 main.py",
+  "files": [
+    {
+      "name": "main.py",
+      "role": "main"
+    },
+    {
+      "name": "hitl.py",
+      "role": "new"
+    },
+    {
+      "name": "agent_harness.py",
+      "role": "vendored",
+      "from": "01_basic"
+    },
+    {
+      "name": "deepseek_agent.py",
+      "role": "vendored",
+      "from": "01_basic"
+    }
+  ]
+}

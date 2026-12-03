@@ -1,0 +1,30 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "ChatGPT로 바꿀 때 deepseek_agent.py를 수정해야 하나?",
+      "options": [
+        "예, 전체 재작성",
+        "아니요, 환경변수만 바꾼다",
+        "예, 헤더만 수정",
+        "불가능"
+      ],
+      "answer": 1,
+      "explain": "OpenAI chat/completions 형식이 같아서 BASE_URL·MODEL·키만 바꿉니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "Claude를 붙이려면?",
+      "options": [
+        "환경변수만 변경",
+        "claude_agent 어댑터 함수를 작성",
+        "harness를 새로 작성",
+        "Ollama를 거쳐야 함"
+      ],
+      "answer": 1,
+      "explain": "/v1/messages 형식이 달라서 (str)->str 어댑터를 씁니다."
+    }
+  ]
+}

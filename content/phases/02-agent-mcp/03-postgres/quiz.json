@@ -1,0 +1,68 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "Postgres MCP Pro에서 '위험 지점'인 도구는?",
+      "options": [
+        "list_schemas",
+        "list_objects",
+        "get_object_details",
+        "execute_sql"
+      ],
+      "answer": 3,
+      "explain": "SQL을 실제로 실행하는 execute_sql이 위험 지점입니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "LLM이 SQL 전에 스키마를 먼저 조회하게 하는 이유는?",
+      "options": [
+        "속도",
+        "추측 SQL을 줄이려고",
+        "권한 확인",
+        "로그를 남기려고"
+      ],
+      "answer": 1,
+      "explain": "실제 컬럼을 보고 SQL을 만들면 오류가 줄어듭니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "unrestricted 모드에서도 DROP TABLE이 거절된 이유는?",
+      "options": [
+        "서버 버그",
+        "app_ro 롤에 DROP 권한이 없어서",
+        "네트워크 오류",
+        "overrides.txt 때문"
+      ],
+      "answer": 1,
+      "explain": "DB 롤 권한이 진짜 경계입니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "DATABASE_URI를 두는 곳은?",
+      "options": [
+        "db.py 상수",
+        "슬라이드",
+        ".env",
+        "보고서 출력"
+      ],
+      "answer": 2,
+      "explain": "연결 문자열은 .env로만 주입하고 노출하지 않습니다."
+    },
+    {
+      "type": "reflect",
+      "label": "Q4",
+      "question": "DB 서버에 쓰기 권한이 있는 계정을 주면 어떤 위험이 생기는가?",
+      "answer": [
+        "인젝션·오판이 곧바로 데이터 손실이 된다",
+        "읽기 전용 계정이 기본이고, 쓰기가 필요하면 사람 승인(HITL)을 거친다",
+        "기본값",
+        "DB 롤 app_ro (SELECT만) → 서버 restricted → 위험 작업은 사람이 확인",
+        "최소 권한 + 사람 승인"
+      ]
+    }
+  ]
+}

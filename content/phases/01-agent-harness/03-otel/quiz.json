@@ -1,0 +1,86 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "문자열 로그만으로 어려운 것은?",
+      "options": [
+        "텍스트 검색",
+        "요청 단위 연결과 집계",
+        "파일 저장",
+        "출력"
+      ],
+      "answer": 1,
+      "explain": "줄 단위로 흩어져 요청 연결·필드 집계가 어렵습니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "span이 가지는 정보가 아닌 것은?",
+      "options": [
+        "이름",
+        "시작·종료 시각",
+        "attributes",
+        "API 키"
+      ],
+      "answer": 3,
+      "explain": "span에는 이름·시각·속성을 남기고, 비밀 값은 남기지 않습니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "harness.run 안의 agent.invoke span은?",
+      "options": [
+        "형제 span",
+        "자식 span",
+        "별도 trace",
+        "exporter"
+      ],
+      "answer": 1,
+      "explain": "같은 trace의 부모·자식 관계로 구간별 지연을 나눠 봅니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "OTel 라이브러리가 설치되지 않았을 때 harness는?",
+      "options": [
+        "예외로 멈춘다",
+        "span 없이 계속 실행한다",
+        "자동 설치한다",
+        "결과를 버린다"
+      ],
+      "answer": 1,
+      "explain": "ImportError면 otel_enabled=False로 두고 계속 동작합니다."
+    },
+    {
+      "type": "reflect",
+      "label": "Q5",
+      "question": "OTel span과 harness logs 문자열의 역할 차이는?",
+      "hint": "텍스트 검색 vs trace로 연결·구조화된 속성.",
+      "answer": [
+        "logs: 사람이 읽고 검색하는 디버깅 텍스트 — 연결·집계가 어렵다",
+        "→ span: trace로 서로 연결, attributes로 집계·대시보드 분석 가능"
+      ]
+    },
+    {
+      "type": "reflect",
+      "label": "Q6",
+      "question": "평가 자동화와 harness는 어떻게 연결될까?",
+      "hint": "harness가 남긴 구조화된 결과가 평가의 입력이 된다.",
+      "answer": [
+        "harness 결과(입력·출력·elapsed_ms·status)를 평가 파이프라인이 입력으로 받는다",
+        "→ 정답과 비교하거나 지연·성공률 같은 품질 지표를 뽑는다"
+      ]
+    },
+    {
+      "type": "reflect",
+      "label": "도전",
+      "question": "harness.run 안에 또 다른 자식 span을 추가한다면?",
+      "hint": "agent.invoke와 같은 패턴으로 risk_check 구간을 감싼다.",
+      "answer": [
+        "with _span(\"risk_check\"): ... — agent.invoke와 같은 패턴",
+        "→ 같은 trace 안에서 구간별 소요 시간을 나눠 볼 수 있다"
+      ]
+    }
+  ]
+}

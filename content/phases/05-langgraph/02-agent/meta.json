@@ -1,0 +1,11 @@
+{
+  "source": "langgraph-1.1/02_agent",
+  "run": "python 02_agent/agent.py",
+  "files": [
+    {
+      "name": "agent.py",
+      "role": "main"
+    }
+  ],
+  "subtitle": "도구를 쓰는 ReAct 에이전트"
+}

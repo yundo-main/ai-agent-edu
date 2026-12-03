@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 565" width="1600" height="565" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .code { font-family: 'SF Mono', Menlo, Consolas, 'D2Coding', monospace; font-size: 11px; fill: #1e293b; white-space: pre; }
+      .hdr  { font-size: 11px; fill: #64748b; }
+      .str  { fill: #b45309; }
+      .cls  { fill: #0369a1; }
+      .cmt  { fill: #64748b; }
+      .kw   { fill: #be185d; }
+      .ttl  { font-size: 14px; font-weight: 600; fill: #1e293b; text-anchor: middle; }
+      .sub  { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .lbl  { font-size: 12px; fill: #64748b; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1600" height="565" fill="#ffffff"/>
+
+  <!-- ===== .env ===== -->
+  <rect x="20" y="15" width="1130" height="40" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+  <text class="ttl" x="585" y="40" style="font-size:13px">API 키 설정부 (L13–21, 하드코딩)  ·  OPENAI_API_KEY (L18)  ·  GOOGLE_API_KEY (L20)  ·  DEEPSEEK_API_KEY (L21)</text>
+  <line x1="605" y1="55" x2="605" y2="118" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+
+  <!-- ===== 공통 질문 / 프롬프트 ===== -->
+  <rect x="20" y="265" width="170" height="60" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text class="ttl" x="105" y="291">① 공통 질문</text>
+  <text class="sub" x="105" y="310">user_query (L81)</text>
+
+  <rect x="240" y="265" width="200" height="60" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text class="ttl" x="340" y="291">② ChatPromptTemplate</text>
+  <text class="sub" x="340" y="310">from_template (L80)</text>
+
+  <g stroke="#64748b" stroke-width="2" fill="none">
+    <line x1="190" y1="295" x2="238" y2="295" marker-end="url(#arrow)"/>
+    <path d="M440,295 H470 M470,150 V440"/>
+    <line x1="470" y1="150" x2="498" y2="150" marker-end="url(#arrow)"/>
+    <line x1="470" y1="295" x2="498" y2="295" marker-end="url(#arrow)"/>
+    <line x1="470" y1="440" x2="498" y2="440" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- ===== LLM 3종 ===== -->
+  <g stroke-width="1.5">
+    <rect x="500" y="120" width="210" height="60" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="500" y="265" width="210" height="60" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="500" y="410" width="210" height="60" rx="10" fill="#fef3c7" stroke="#d97706"/>
+  </g>
+  <text class="ttl" x="605" y="146">③ ChatGoogleGenerativeAI</text>
+  <text class="sub" x="605" y="164">GOOGLE_API_KEY · gemini-2.5-flash</text>
+  <text class="ttl" x="605" y="291">③ ChatOpenAI (GPT)</text>
+  <text class="sub" x="605" y="309">OPENAI_API_KEY · gpt-4o-mini</text>
+  <text class="ttl" x="605" y="436">③ ChatOpenAI (DeepSeek)</text>
+  <text class="sub" x="605" y="454">DEEPSEEK_API_KEY · deepseek-chat</text>
+
+  <!-- ===== 파서 / 출력 ===== -->
+  <g stroke-width="1.5">
+    <rect x="770" y="120" width="170" height="60" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <rect x="770" y="265" width="170" height="60" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <rect x="770" y="410" width="170" height="60" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <rect x="1000" y="120" width="150" height="60" rx="10" fill="#fce7f3" stroke="#db2777"/>
+    <rect x="1000" y="265" width="150" height="60" rx="10" fill="#fef2f2" stroke="#ef4444"/>
+    <rect x="1000" y="410" width="150" height="60" rx="10" fill="#fef2f2" stroke="#ef4444"/>
+  </g>
+  <text class="ttl" x="855" y="146">④ StrOutputParser</text><text class="sub" x="855" y="164">chain (L36)</text>
+  <text class="ttl" x="855" y="291">④ StrOutputParser</text><text class="sub" x="855" y="309">chain (L53)</text>
+  <text class="ttl" x="855" y="436">④ StrOutputParser</text><text class="sub" x="855" y="454">chain (L72)</text>
+  <text class="ttl" x="1075" y="146">⑤ 응답 출력</text><text class="sub" x="1075" y="164">print (L38) · ✓ 성공</text>
+  <text class="ttl" x="1075" y="291">⑤ 응답 출력</text><text class="sub" x="1075" y="309">✗ 401 오류 (L57)</text>
+  <text class="ttl" x="1075" y="436">⑤ 응답 출력</text><text class="sub" x="1075" y="454">✗ 401 오류 (L76)</text>
+
+  <g stroke="#64748b" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="710" y1="150" x2="768" y2="150"/><line x1="940" y1="150" x2="998" y2="150"/>
+    <line x1="710" y1="295" x2="768" y2="295"/><line x1="940" y1="295" x2="998" y2="295"/>
+    <line x1="710" y1="440" x2="768" y2="440"/><line x1="940" y1="440" x2="998" y2="440"/>
+  </g>
+  <text class="lbl" x="739" y="141">|</text><text class="lbl" x="969" y="141">invoke</text>
+  <text class="lbl" x="739" y="286">|</text><text class="lbl" x="969" y="286">invoke</text>
+  <text class="lbl" x="739" y="431">|</text><text class="lbl" x="969" y="431">invoke</text>
+
+  <!-- ===== 점선: 행 → 코드 카드 ===== -->
+  <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4">
+    <line x1="1150" y1="150" x2="1190" y2="150"/>
+    <line x1="1150" y1="295" x2="1190" y2="295"/>
+    <line x1="1150" y1="440" x2="1190" y2="440"/>
+  </g>
+
+  <!-- ===== 코드 카드: Gemini ===== -->
+  <rect x="1190" y="90" width="395" height="132" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="hdr" x="1204" y="108">L23–40 · [1] test_google_gemini</text>
+  <line x1="1204" y1="116" x2="1571" y2="116" stroke="#e2e8f0"/>
+  <text class="code" x="1204" y="134">llm = <tspan class="cls">ChatGoogleGenerativeAI</tspan>(model=<tspan class="str">"gemini-2.5-flash"</tspan>,</text>
+  <text class="code" x="1204" y="149">    google_api_key=GOOGLE_API_KEY, temperature=<tspan class="str">0.7</tspan>)</text>
+  <text class="code" x="1204" y="164">chain = prompt_chain <tspan class="kw">|</tspan> llm <tspan class="kw">|</tspan> <tspan class="cls">StrOutputParser</tspan>()</text>
+  <text class="code" x="1204" y="179">response = chain.invoke({<tspan class="str">"question"</tspan>: query})</text>
+  <text class="code cmt" x="1204" y="196"># 결과 ✓ 랭체인은 언어 모델(LLM)이 단순 텍스트 생성을</text>
+  <text class="code cmt" x="1204" y="211">#   넘어 외부 데이터·도구를 활용해 … 연결해주는 역할</text>
+
+  <!-- ===== 코드 카드: OpenAI ===== -->
+  <rect x="1190" y="235" width="395" height="135" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="code cmt" x="1204" y="356"># 결과 ✗ 401: 플레이스홀더 키 → [오류 발생] 출력</text>
+  <text class="hdr" x="1204" y="253">L42–57 · [2] test_openai_gpt</text>
+  <line x1="1204" y1="261" x2="1571" y2="261" stroke="#e2e8f0"/>
+  <text class="code" x="1204" y="279">OPENAI_API_KEY = <tspan class="str">"YOUR_OPENAI_API_KEY"</tspan>  <tspan class="cmt"># L18</tspan></text>
+  <text class="code" x="1204" y="294">llm = <tspan class="cls">ChatOpenAI</tspan>(model=<tspan class="str">"gpt-4o-mini"</tspan>,</text>
+  <text class="code" x="1204" y="309">    api_key=OPENAI_API_KEY, temperature=<tspan class="str">0.7</tspan>)</text>
+  <text class="code" x="1204" y="324">chain = prompt_chain <tspan class="kw">|</tspan> llm <tspan class="kw">|</tspan> <tspan class="cls">StrOutputParser</tspan>()</text>
+  <text class="code" x="1204" y="339">response = chain.invoke({<tspan class="str">"question"</tspan>: query})</text>
+
+  <!-- ===== 코드 카드: DeepSeek ===== -->
+  <rect x="1190" y="385" width="395" height="150" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="code cmt" x="1204" y="516"># 결과 ✗ 401: 플레이스홀더 키 → [오류 발생] 출력</text>
+  <text class="hdr" x="1204" y="403">L59–76 · [3] test_deepseek</text>
+  <line x1="1204" y1="411" x2="1571" y2="411" stroke="#e2e8f0"/>
+  <text class="code" x="1204" y="429">DEEPSEEK_API_KEY = <tspan class="str">"YOUR_DEEPSEEK_API_KEY"</tspan>  <tspan class="cmt"># L21</tspan></text>
+  <text class="code" x="1204" y="444">llm = <tspan class="cls">ChatOpenAI</tspan>(model=<tspan class="str">"deepseek-chat"</tspan>,</text>
+  <text class="code" x="1204" y="459">    api_key=DEEPSEEK_API_KEY, temperature=<tspan class="str">0.7</tspan>,</text>
+  <text class="code" x="1204" y="474">    base_url=<tspan class="str">"https://api.deepseek.com/v1"</tspan>)</text>
+  <text class="code" x="1204" y="489">chain = prompt_chain <tspan class="kw">|</tspan> llm <tspan class="kw">|</tspan> <tspan class="cls">StrOutputParser</tspan>()</text>
+  <text class="code" x="1204" y="504">response = chain.invoke({<tspan class="str">"question"</tspan>: query})</text>
+
+  <!-- ===== 범례 ===== -->
+  <text class="hdr" x="20" y="552">같은 프롬프트(②)를 세 LLM(③)에 각각 연결해 비교합니다. 키가 플레이스홀더인 모델은 401 오류가 나므로 실제 키를 입력해야 합니다. (실운영에서는 키를 하드코딩하지 않습니다.)</text>
+</svg>

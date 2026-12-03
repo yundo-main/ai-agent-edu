@@ -1,0 +1,56 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "LangGraph에서 노드들이 공유하는 데이터는?",
+      "options": [
+        "Edge",
+        "State",
+        "Checkpointer",
+        "Tool"
+      ],
+      "answer": 1,
+      "explain": "TypedDict로 정의한 State를 모든 노드가 읽고 씁니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "노드 함수가 {'processed_text': ...}만 반환하면?",
+      "options": [
+        "State 전체가 교체된다",
+        "processed_text 키만 갱신된다",
+        "오류",
+        "무시된다"
+      ],
+      "answer": 1,
+      "explain": "바꿀 키만 반환하면 그 키가 갱신됩니다 (기본은 덮어쓰기)."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "compile() 이후에 할 수 없는 것은?",
+      "options": [
+        "invoke",
+        "stream",
+        "노드 추가 같은 구조 변경",
+        "ainvoke"
+      ],
+      "answer": 2,
+      "explain": "컴파일 이후 구조는 고정됩니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "add_edge('node_one','node_two')의 의미는?",
+      "options": [
+        "조건부 이동",
+        "node_one이 끝나면 반드시 node_two",
+        "병렬 실행",
+        "node_two 생략"
+      ],
+      "answer": 1,
+      "explain": "조건 없는 고정 엣지입니다."
+    }
+  ]
+}

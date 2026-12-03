@@ -1,0 +1,45 @@
+{
+  "source": "agent-harness/05_loop",
+  "run": "cd 05_loop && HITL_AUTO=approve python3 main.py",
+  "files": [
+    {
+      "name": "main.py",
+      "role": "main"
+    },
+    {
+      "name": "loop.py",
+      "role": "new"
+    },
+    {
+      "name": "agent_harness.py",
+      "role": "vendored",
+      "from": "01_basic"
+    },
+    {
+      "name": "deepseek_agent.py",
+      "role": "vendored",
+      "from": "01_basic"
+    },
+    {
+      "name": "hitl.py",
+      "role": "vendored",
+      "from": "02_hitl"
+    },
+    {
+      "name": "judge.py",
+      "role": "vendored",
+      "from": "04_eval"
+    },
+    {
+      "name": "otel.py",
+      "role": "vendored",
+      "from": "03_otel"
+    },
+    {
+      "name": "requirements-otel.txt",
+      "role": "vendored",
+      "from": "03_otel"
+    }
+  ],
+  "subtitle": "Plan → Act → Observe · 최소 권한"
+}

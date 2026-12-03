@@ -1,0 +1,11 @@
+{
+  "source": "langgraph-1.1/01_basic",
+  "run": "python 01_basic/langgraph.py",
+  "files": [
+    {
+      "name": "langgraph.py",
+      "role": "main"
+    }
+  ],
+  "subtitle": "State · Node · Edge"
+}

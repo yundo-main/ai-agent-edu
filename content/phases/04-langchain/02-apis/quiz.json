@@ -1,0 +1,56 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "DeepSeek을 LangChain에서 쓰는 방법은?",
+      "options": [
+        "전용 패키지만 가능",
+        "ChatOpenAI에 base_url 지정",
+        "ChatGoogleGenerativeAI 사용",
+        "불가능"
+      ],
+      "answer": 1,
+      "explain": "OpenAI 호환 API라 base_url만 바꿉니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "세 모델을 비교할 때 바뀌는 부품은?",
+      "options": [
+        "프롬프트",
+        "모델",
+        "파서",
+        "전부"
+      ],
+      "answer": 1,
+      "explain": "프롬프트와 파서는 같고 모델 자리만 바뀝니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "플레이스홀더 키로 호출하면?",
+      "options": [
+        "빈 응답",
+        "401 오류",
+        "무료 응답",
+        "자동 발급"
+      ],
+      "answer": 1,
+      "explain": "인증 실패(401)로 [오류 발생]이 출력됩니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "키를 코드에 하드코딩하면 생기는 가장 큰 위험은?",
+      "options": [
+        "속도 저하",
+        "git 등을 통한 키 유출",
+        "모델 품질 저하",
+        "파싱 오류"
+      ],
+      "answer": 1,
+      "explain": "키는 .env/환경변수로 관리하고 공유 전에 반드시 지웁니다."
+    }
+  ]
+}

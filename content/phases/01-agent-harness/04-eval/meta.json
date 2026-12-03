@@ -1,0 +1,35 @@
+{
+  "source": "agent-harness/04_eval",
+  "run": "cd 04_eval && python3 main.py",
+  "files": [
+    {
+      "name": "main.py",
+      "role": "main"
+    },
+    {
+      "name": "judge.py",
+      "role": "new"
+    },
+    {
+      "name": "agent_harness.py",
+      "role": "vendored",
+      "from": "01_basic"
+    },
+    {
+      "name": "deepseek_agent.py",
+      "role": "vendored",
+      "from": "01_basic"
+    },
+    {
+      "name": "hitl.py",
+      "role": "vendored",
+      "from": "02_hitl"
+    },
+    {
+      "name": "otel.py",
+      "role": "vendored",
+      "from": "03_otel"
+    }
+  ],
+  "subtitle": "judge 채점 · 점수표"
+}

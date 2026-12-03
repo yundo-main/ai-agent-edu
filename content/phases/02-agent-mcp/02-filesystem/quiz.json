@@ -1,0 +1,70 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "02 단계에서 바뀌는 파일은?",
+      "options": [
+        "mcp_client.py",
+        "deepseek_agent.py",
+        "연결하는 서버",
+        "둘 다"
+      ],
+      "answer": 2,
+      "explain": "서버만 오픈 소스로 교체하고 클라이언트는 그대로 복사합니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "MCP inputSchema는 OpenAI tools의 어느 필드가 되나?",
+      "options": [
+        "function.name",
+        "function.description",
+        "function.parameters",
+        "type"
+      ],
+      "answer": 2,
+      "explain": "이름만 parameters로 바뀝니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "에이전트 루프가 끝나는 조건은?",
+      "options": [
+        "도구를 한 번 호출하면",
+        "응답에 tool_calls가 없으면(또는 최대 5턴)",
+        "서버가 종료되면",
+        "사용자가 입력하면"
+      ],
+      "answer": 1,
+      "explain": "tool_calls가 없을 때까지, 최대 MAX_TURNS만큼 반복합니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "/etc/passwd 읽기가 거절되는 이유는?",
+      "options": [
+        "프롬프트에 금지 문구가 있어서",
+        "서버가 허용 디렉터리 밖을 거절해서",
+        "모델이 거부해서",
+        "파일이 없어서"
+      ],
+      "answer": 1,
+      "explain": "보안 경계는 서버 시작 인자와 OS 권한에 둡니다."
+    },
+    {
+      "type": "reflect",
+      "label": "Q3",
+      "question": "filesystem 서버에 /etc/passwd를 읽으라고 하면 왜 실패하는가? 그 보호는 누가 책임지는가?",
+      "answer": [
+        "서버가 허용 디렉터리 밖을 거절한다",
+        "서버는 시작 인자로 받은 경로 안쪽만 처리하고, 그 밖은 오류로 돌려준다",
+        "보안 경계는 모델의 \"양심\"(프롬프트)이 아니라 서버·OS 권한에 둬야 한다",
+        "프롬프트로 부탁 — \"/etc는 읽지 마\"",
+        "서버 인자 + OS 권한 — 허용 디렉터리",
+        "모델은 속을 수 있다 (프롬프트 인젝션) — 서버·권한은 속지 않는다",
+        "프롬프트로 부탁하는 보안은 보안이 아니다"
+      ]
+    }
+  ]
+}

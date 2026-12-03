@@ -1,0 +1,56 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "Streamlit 앱을 실행하는 올바른 명령은?",
+      "options": [
+        "python gui_app.py",
+        "streamlit run gui_app.py",
+        "node gui_app.py",
+        "npm start"
+      ],
+      "answer": 1,
+      "explain": "python으로 실행하면 웹 화면이 뜨지 않습니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "입력할 때마다 Streamlit이 하는 일은?",
+      "options": [
+        "바뀐 줄만 실행",
+        "스크립트 전체를 다시 실행",
+        "서버 재시작",
+        "아무것도 안 함"
+      ],
+      "answer": 1,
+      "explain": "이벤트마다 파일 전체가 처음부터 재실행됩니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "대화 기록을 재실행 사이에 유지하는 곳은?",
+      "options": [
+        "전역 변수",
+        "st.session_state",
+        "cache_resource",
+        "파일"
+      ],
+      "answer": 1,
+      "explain": "유지할 값은 session_state에 둡니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "이 챗봇이 이전 대화를 기억하지 못하는 이유는?",
+      "options": [
+        "Gemini 제한",
+        "체인에 이전 대화를 넘기지 않아서",
+        "session_state 오류",
+        "캐시 때문"
+      ],
+      "answer": 1,
+      "explain": "기록은 화면용일 뿐 프롬프트에 들어가지 않습니다."
+    }
+  ]
+}

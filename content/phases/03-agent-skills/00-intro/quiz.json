@@ -1,0 +1,43 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "같은 도구를 준 에이전트들의 결과가 실행마다 다른 주된 이유는?",
+      "options": [
+        "모델 크기",
+        "절차가 없어서",
+        "도구 버그",
+        "네트워크"
+      ],
+      "answer": 1,
+      "explain": "도구는 같아도 절차가 없으면 순서·기준이 매번 달라집니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "SKILL.md에서 '언제' 쓰는지를 담는 곳은?",
+      "options": [
+        "본문",
+        "프런트매터",
+        "checklists/",
+        "scripts/"
+      ],
+      "answer": 1,
+      "explain": "프런트매터(name·description)가 트리거 판단의 전부입니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "Progressive Disclosure에서 항상 컨텍스트에 있는 것은?",
+      "options": [
+        "L1 name+description",
+        "L2 본문",
+        "L3 리소스",
+        "전부"
+      ],
+      "answer": 0,
+      "explain": "L1만 상시, L2·L3는 필요할 때만 로드합니다."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "source": "langchain-1.1/03_multi",
+  "run": "cd 03_multi && python3 model_switcher.py",
+  "files": [
+    {
+      "name": "model_switcher.py",
+      "role": "main"
+    }
+  ],
+  "subtitle": "제공자 스위처 · 폴백"
+}

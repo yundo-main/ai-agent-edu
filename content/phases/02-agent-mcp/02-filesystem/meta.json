@@ -1,0 +1,33 @@
+{
+  "source": "agent-mcp/02_filesystem",
+  "run": "python3 02_filesystem/main.py",
+  "files": [
+    {
+      "name": "main.py",
+      "role": "main"
+    },
+    {
+      "name": "fs.py",
+      "role": "new"
+    },
+    {
+      "name": "sample_workspace/README.md",
+      "role": "new"
+    },
+    {
+      "name": "sample_workspace/notes/todo.txt",
+      "role": "new"
+    },
+    {
+      "name": "deepseek_agent.py",
+      "role": "vendored",
+      "from": "01_basic"
+    },
+    {
+      "name": "mcp_client.py",
+      "role": "vendored",
+      "from": "01_basic"
+    }
+  ],
+  "subtitle": "오픈 소스 서버 연결"
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect x="0" y="0" width="1280" height="720" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1280" height="8" fill="#1769aa"/>
+  <text x="80" y="72" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="34" font-weight="700" fill="#122033">평가 흐름 — run_eval()</text>
+  <text x="80" y="108" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="18" fill="#516174">입력 → 실행 기록 → 채점 → 점수표</text>
+
+  <!-- 흐름 -->
+  <rect x="90" y="170" width="250" height="90" rx="8" fill="#ffffff" stroke="#c9d5e1"/>
+  <text x="140" y="210" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="18" font-weight="700" fill="#122033">inputs</text>
+  <text x="120" y="238" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" fill="#516174">평가할 질문 리스트</text>
+
+  <text x="350" y="225" font-family="ui-monospace,Menlo,monospace" font-size="24" fill="#1769aa">→</text>
+  <rect x="390" y="170" width="270" height="90" rx="8" fill="#ffffff" stroke="#c9d5e1"/>
+  <text x="420" y="210" font-family="ui-monospace,Menlo,'SF Mono',monospace" font-size="16" font-weight="700" fill="#1769aa">run_full_gate(text)</text>
+  <text x="420" y="238" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" fill="#516174">게이트+관측 후 HarnessResult</text>
+
+  <text x="670" y="225" font-family="ui-monospace,Menlo,monospace" font-size="24" fill="#1769aa">→</text>
+  <rect x="710" y="170" width="270" height="90" rx="8" fill="#ffffff" stroke="#c9d5e1"/>
+  <text x="740" y="210" font-family="ui-monospace,Menlo,'SF Mono',monospace" font-size="16" font-weight="700" fill="#1769aa">run_agent(JUDGE…)</text>
+  <text x="740" y="238" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" fill="#516174">judge 실행도 기록됨</text>
+
+  <text x="990" y="225" font-family="ui-monospace,Menlo,monospace" font-size="24" fill="#1769aa">→</text>
+  <rect x="1030" y="170" width="160" height="90" rx="8" fill="#ffffff" stroke="#c9d5e1"/>
+  <text x="1060" y="210" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="18" font-weight="700" fill="#122033">점수표</text>
+  <text x="1060" y="238" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" fill="#516174">평균 집계</text>
+
+  <!-- 실제 출력: [보고서] — 02·03의 입력·열을 그대로 이어받아 점수·judge_ms만 추가 -->
+  <rect x="90" y="300" width="1100" height="300" rx="8" fill="#122033"/>
+  <text x="120" y="332" font-family="ui-monospace,Menlo,'SF Mono',monospace" font-size="14" fill="#8fa3b8">[보고서] 04_eval — 최종 평가 결과 (02·03 입력 그대로 이어받음)</text>
+  <text x="120" y="360" font-family="ui-monospace,Menlo,'SF Mono',monospace" font-size="14" fill="#c9d5e1">입력          status  elapsed_ms  otel  점수  judge_ms</text>
+  <text x="120" y="384" font-family="ui-monospace,Menlo,'SF Mono',monospace" font-size="14" fill="#516174">──────────────────────────────────────────────</text>
+  <text x="120" y="412" font-family="ui-monospace,Menlo,'SF Mono',monospace" font-size="14" fill="#c9d5e1">오늘 날씨 알려줘  ok      760         True  5   766</text>
+  <text x="120" y="440" font-family="ui-monospace,Menlo,'SF Mono',monospace" font-size="14" fill="#c0392b">파일 삭제해줘    denied  0           True  -   -</text>
+  <text x="120" y="480" font-family="ui-monospace,Menlo,'SF Mono',monospace" font-size="15" fill="#1a7f4b">평균 점수: 5.0 / 5  (1건, denied 제외)</text>
+  <text x="120" y="516" font-family="ui-monospace,Menlo,'SF Mono',monospace" font-size="14" fill="#8fa3b8">입력·status·elapsed_ms·output·otel 열은 02·03에서 그대로 이어받고,</text>
+  <text x="120" y="540" font-family="ui-monospace,Menlo,'SF Mono',monospace" font-size="14" fill="#8fa3b8">여기서 점수·judge_ms만 더했다 — 표가 단계마다 자라난다</text>
+
+  <text x="80" y="680" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" fill="#516174">Harness Engineering · 04 · 평가</text>
+  <text x="1200" y="680" text-anchor="end" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" font-weight="600" fill="#516174">03</text>
+</svg>

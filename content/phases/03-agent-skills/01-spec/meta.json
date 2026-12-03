@@ -1,0 +1,43 @@
+{
+  "source": "agent-skills/01_spec",
+  "subtitle": "프런트매터 · 검증 · 인벤토리",
+  "run": "cd 01_spec && python3 main.py",
+  "files": [
+    {
+      "name": "main.py",
+      "role": "main"
+    },
+    {
+      "name": "skill_loader.py",
+      "role": "new"
+    },
+    {
+      "name": "skills/bad-example/SKILL.md",
+      "role": "new"
+    },
+    {
+      "name": "skills/code-review/SKILL.md",
+      "role": "new"
+    },
+    {
+      "name": "skills/infra-check/SKILL.md",
+      "role": "new"
+    },
+    {
+      "name": "skills/svg-diagram/SKILL.md",
+      "role": "new"
+    },
+    {
+      "name": "skills/code-review/checklists/review-checklist.md",
+      "role": "new"
+    },
+    {
+      "name": "skills/infra-check/checklists/infra-thresholds.md",
+      "role": "new"
+    },
+    {
+      "name": "skills/svg-diagram/rules/svg-format.md",
+      "role": "new"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "source": "langchain-1.1/06_structured_output",
+  "run": "cd 06_structured_output && python risk_summary.py",
+  "files": [
+    {
+      "name": "risk_summary.py",
+      "role": "main"
+    },
+    {
+      "name": "structured_output.py",
+      "role": "new"
+    }
+  ],
+  "subtitle": "Pydantic 응답 계약 · 검증 · 재시도"
+}

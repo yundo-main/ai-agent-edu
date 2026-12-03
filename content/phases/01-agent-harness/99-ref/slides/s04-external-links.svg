@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img">
+<rect width="1280" height="720" fill="#f8fafc"/>
+<rect width="1280" height="10" fill="#1769aa"/>
+<text x="60" y="90" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="40" font-weight="700" fill="#122033" text-anchor="start" xml:space="preserve" style="white-space:pre">외부 레퍼런스</text><text x="60" y="134" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="22" font-weight="400" fill="#516174" text-anchor="start" xml:space="preserve" style="white-space:pre">공식 문서와 도구 링크 모음</text>
+<rect x="60" y="170" width="1160" height="80" rx="14" fill="#ffffff" stroke="#c9d5e1" stroke-width="2"/>
+<text x="90" y="207" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="24" font-weight="700" fill="#122033" text-anchor="start" xml:space="preserve" style="white-space:pre">DeepSeek API 문서</text>
+<text x="90" y="234" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="18" font-weight="400" fill="#1769aa" text-anchor="start" xml:space="preserve" style="white-space:pre">api-docs.deepseek.com</text>
+<text x="1190" y="218" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17" font-weight="400" fill="#516174" text-anchor="end" xml:space="preserve" style="white-space:pre">chat/completions 형식 · 모델·가격</text>
+<rect x="60" y="270" width="1160" height="80" rx="14" fill="#ffffff" stroke="#c9d5e1" stroke-width="2"/>
+<text x="90" y="307" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="24" font-weight="700" fill="#122033" text-anchor="start" xml:space="preserve" style="white-space:pre">OpenTelemetry</text>
+<text x="90" y="334" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="18" font-weight="400" fill="#1769aa" text-anchor="start" xml:space="preserve" style="white-space:pre">opentelemetry.io</text>
+<text x="1190" y="318" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17" font-weight="400" fill="#516174" text-anchor="end" xml:space="preserve" style="white-space:pre">span · TracerProvider · exporter 개념</text>
+<rect x="60" y="370" width="1160" height="80" rx="14" fill="#ffffff" stroke="#c9d5e1" stroke-width="2"/>
+<text x="90" y="407" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="24" font-weight="700" fill="#122033" text-anchor="start" xml:space="preserve" style="white-space:pre">Ollama</text>
+<text x="90" y="434" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="18" font-weight="400" fill="#1769aa" text-anchor="start" xml:space="preserve" style="white-space:pre">ollama.com</text>
+<text x="1190" y="418" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17" font-weight="400" fill="#516174" text-anchor="end" xml:space="preserve" style="white-space:pre">로컬 LLM 서버 · OpenAI 호환 /v1 엔드포인트</text>
+<rect x="60" y="470" width="1160" height="80" rx="14" fill="#ffffff" stroke="#c9d5e1" stroke-width="2"/>
+<text x="90" y="507" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="24" font-weight="700" fill="#122033" text-anchor="start" xml:space="preserve" style="white-space:pre">OpenAI API</text>
+<text x="90" y="534" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="18" font-weight="400" fill="#1769aa" text-anchor="start" xml:space="preserve" style="white-space:pre">platform.openai.com</text>
+<text x="1190" y="518" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17" font-weight="400" fill="#516174" text-anchor="end" xml:space="preserve" style="white-space:pre">ChatGPT 백엔드 · chat/completions 호환</text>
+<rect x="60" y="570" width="1160" height="80" rx="14" fill="#ffffff" stroke="#c9d5e1" stroke-width="2"/>
+<text x="90" y="607" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="24" font-weight="700" fill="#122033" text-anchor="start" xml:space="preserve" style="white-space:pre">Anthropic API</text>
+<text x="90" y="634" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="18" font-weight="400" fill="#1769aa" text-anchor="start" xml:space="preserve" style="white-space:pre">docs.anthropic.com</text>
+<text x="1190" y="618" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17" font-weight="400" fill="#516174" text-anchor="end" xml:space="preserve" style="white-space:pre">Claude 백엔드 · /v1/messages 형식</text>
+<text x="60" y="700" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="16" font-weight="400" fill="#516174" text-anchor="start" xml:space="preserve" style="white-space:pre">Harness Engineering · 99 · 참고자료</text><text x="1220" y="700" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="16" font-weight="600" fill="#516174" text-anchor="end" xml:space="preserve" style="white-space:pre">04</text>
+</svg>

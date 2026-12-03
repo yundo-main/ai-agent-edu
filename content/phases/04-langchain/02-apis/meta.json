@@ -1,0 +1,11 @@
+{
+  "source": "langchain-1.1/02_apis",
+  "run": "cd 02_apis && python3 langchain_apis.py",
+  "files": [
+    {
+      "name": "langchain_apis.py",
+      "role": "main"
+    }
+  ],
+  "subtitle": "Gemini · GPT · DeepSeek 비교"
+}

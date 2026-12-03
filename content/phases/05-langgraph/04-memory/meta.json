@@ -1,0 +1,11 @@
+{
+  "source": "langgraph-1.1/04_memory",
+  "run": "python 04_memory/memory.py",
+  "files": [
+    {
+      "name": "memory.py",
+      "role": "main"
+    }
+  ],
+  "subtitle": "체크포인터 · thread_id · add_messages"
+}

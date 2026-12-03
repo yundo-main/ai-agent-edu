@@ -1,0 +1,192 @@
+{
+  "title": "[서비스명]",
+  "topic": "에이전트 엔지니어링",
+  "tagline": "LangChain·LangGraph로 에이전트를 만들고, Harness·MCP·Skills로 통제·연결·확장하는 실습 과정. 슬라이드로 개념을 잡고, 코드를 직접 돌려 보고, 퀴즈로 확인해요.",
+  "phases": [
+    {
+      "id": "01-agent-harness",
+      "title": "Harness Engineering",
+      "desc": "에이전트 실행을 감싸 기록·통제·관측·평가하는 껍데기를 한 층씩 쌓아 올려요.",
+      "source": "agent-harness",
+      "lessons": [
+        {
+          "id": "00-intro",
+          "title": "도입",
+          "minutes": 15
+        },
+        {
+          "id": "01-basic",
+          "title": "기본 harness",
+          "minutes": 40
+        },
+        {
+          "id": "02-hitl",
+          "title": "HITL 안전 게이트",
+          "minutes": 40
+        },
+        {
+          "id": "03-otel",
+          "title": "OTel 관측",
+          "minutes": 40
+        },
+        {
+          "id": "04-eval",
+          "title": "평가",
+          "minutes": 40
+        },
+        {
+          "id": "05-loop",
+          "title": "멀티스텝 루프 + 도구 스코핑",
+          "minutes": 50
+        },
+        {
+          "id": "99-ref",
+          "title": "참고자료",
+          "minutes": 15
+        }
+      ]
+    },
+    {
+      "id": "02-agent-mcp",
+      "title": "MCP",
+      "desc": "MCP 서버를 직접 만들고, 오픈 소스 서버를 붙이고, 권한으로 막아 봐요.",
+      "source": "agent-mcp",
+      "lessons": [
+        {
+          "id": "00-intro",
+          "title": "도입 · 개요",
+          "minutes": 15
+        },
+        {
+          "id": "01-basic",
+          "title": "기본 · 3대 기둥과 최소 서버",
+          "minutes": 40
+        },
+        {
+          "id": "02-filesystem",
+          "title": "파일시스템 · 오픈 소스 서버 연결",
+          "minutes": 40
+        },
+        {
+          "id": "03-postgres",
+          "title": "Postgres · SQL 조회와 안전 실험",
+          "minutes": 60
+        },
+        {
+          "id": "99-ref",
+          "title": "참고 · 보안과 확장",
+          "minutes": 15
+        }
+      ]
+    },
+    {
+      "id": "03-agent-skills",
+      "title": "Agent Skills",
+      "desc": "SKILL.md로 절차를 가르치고, 필요할 때만 꺼내 쓰는 법을 익혀요.",
+      "source": "agent-skills",
+      "lessons": [
+        {
+          "id": "00-intro",
+          "title": "도입",
+          "minutes": 15
+        },
+        {
+          "id": "01-spec",
+          "title": "SKILL.md 명세",
+          "minutes": 40
+        },
+        {
+          "id": "02-disclose",
+          "title": "Progressive Disclosure",
+          "minutes": 40
+        },
+        {
+          "id": "03-apply",
+          "title": "스킬 적용",
+          "minutes": 40
+        },
+        {
+          "id": "99-ref",
+          "title": "참고자료",
+          "minutes": 15
+        }
+      ]
+    },
+    {
+      "id": "04-langchain",
+      "title": "LangChain 1.1",
+      "desc": "프롬프트·모델·파서를 LCEL로 잇고, 구조화 출력까지 다뤄요.",
+      "source": "langchain-1.1",
+      "lessons": [
+        {
+          "id": "01-basic",
+          "title": "로컬 더미 모델로 작동하는 랭체인 (Fake Chat Model 기반)",
+          "minutes": 25
+        },
+        {
+          "id": "02-apis",
+          "title": "주요 LLM API 연동 실습 (Google Gemini, OpenAI GPT, DeepSeek API)",
+          "minutes": 40
+        },
+        {
+          "id": "03-multi",
+          "title": "모델 제공자 동적 스위칭 (Google / OpenAI / DeepSeek)",
+          "minutes": 40
+        },
+        {
+          "id": "04-modular",
+          "title": "분리된 모듈(프롬프트 · 모델 · 파서)을 가져와 체인으로 조립하고 실행하는 진입점입니다.",
+          "minutes": 40
+        },
+        {
+          "id": "05-gui",
+          "title": "Streamlit 기반 웹 브라우저 채팅 인터페이스 구현",
+          "minutes": 40
+        },
+        {
+          "id": "06-structured-output",
+          "title": "구조화된 출력 — 보안 점검 문장을 JSON 응답 계약(RiskSummary)으로 변환하기",
+          "minutes": 60
+        }
+      ]
+    },
+    {
+      "id": "05-langgraph",
+      "title": "LangGraph 1.1",
+      "desc": "State·Node·Edge로 에이전트를 그래프로 만들고, 승인·메모리·RAG를 붙여요.",
+      "source": "langgraph-1.1",
+      "lessons": [
+        {
+          "id": "01-basic",
+          "title": "기본 구조",
+          "minutes": 30
+        },
+        {
+          "id": "02-agent",
+          "title": "ReAct 에이전트",
+          "minutes": 40
+        },
+        {
+          "id": "03-human",
+          "title": "Human-in-the-loop",
+          "minutes": 40
+        },
+        {
+          "id": "04-memory",
+          "title": "대화 메모리와 스레드 격리",
+          "minutes": 40
+        },
+        {
+          "id": "05-agentic-rag",
+          "title": "실무형 Agentic RAG",
+          "minutes": 60
+        },
+        {
+          "id": "06-visual-dashboard",
+          "title": "멀티 에이전트 시각화 대시보드",
+          "minutes": 90
+        }
+      ]
+    }
+  ]
+}

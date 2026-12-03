@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="-apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#ffffff"/>
+  <text x="640" y="52" text-anchor="middle" font-size="32" font-weight="700" fill="#0f172a">대화 메모리와 스레드 격리 (04_memory)</text>
+  <text x="640" y="86" text-anchor="middle" font-size="19" fill="#c2410c">주황색 번호 = 실행 순서 (번호마다 app.invoke 1회)</text>
+
+  <!-- Graph row -->
+  <g text-anchor="middle">
+    <rect x="60" y="150" width="130" height="60" rx="30" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+    <text x="125" y="188" font-size="20" font-weight="600" fill="#0f172a">START</text>
+
+    <rect x="270" y="130" width="300" height="100" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="420" y="172" font-size="24" font-weight="600" fill="#1e3a8a">chatbot</text>
+    <text x="420" y="204" font-size="16" fill="#1e3a8a">call_model: prompt | Gemini</text>
+
+    <rect x="650" y="150" width="130" height="60" rx="30" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+    <text x="715" y="188" font-size="20" font-weight="600" fill="#0f172a">END</text>
+
+    <rect x="860" y="130" width="380" height="100" rx="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+    <text x="1050" y="166" font-size="20" font-weight="700" fill="#312e81">Reducer: add_messages</text>
+    <text x="1050" y="194" font-size="16" fill="#312e81">messages 리스트에 새 메시지를 누적</text>
+    <text x="1050" y="216" font-size="16" fill="#312e81">(덮어쓰기가 아님)</text>
+  </g>
+  <g stroke="#475569" stroke-width="3" fill="none" marker-end="url(#a)">
+    <line x1="190" y1="180" x2="266" y2="180"/>
+    <line x1="570" y1="180" x2="646" y2="180"/>
+  </g>
+
+  <!-- Link graph -> MemorySaver -->
+  <line x1="420" y1="230" x2="420" y2="266" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#a)"/>
+  <text x="436" y="254" font-size="15" fill="#475569">compile(checkpointer=memory)</text>
+
+  <!-- MemorySaver -->
+  <rect x="40" y="270" width="1200" height="270" rx="16" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="64" y="300" font-size="21" font-weight="700" fill="#713f12">MemorySaver : thread_id 별로 대화 상태를 따로 저장</text>
+
+  <!-- Lane A -->
+  <rect x="56" y="312" width="1168" height="94" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="70" y="364" font-size="17" font-weight="600" fill="#1e3a8a">user_a_session</text>
+  <!-- Lane B -->
+  <rect x="56" y="418" width="1168" height="94" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="70" y="470" font-size="17" font-weight="600" fill="#7f1d1d">user_b_session</text>
+
+  <!-- Cards -->
+  <g font-size="16">
+    <rect x="250" y="322" width="290" height="74" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="266" y="352" fill="#1e3a8a">Q 내 이름은 홍길동이야</text>
+    <text x="266" y="378" fill="#1e3a8a">A 홍길동님, 반갑습니다 (예시)</text>
+
+    <rect x="560" y="428" width="290" height="74" rx="10" fill="#fde2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="576" y="458" fill="#7f1d1d">Q 방금 이름 말한 사람은?</text>
+    <text x="576" y="484" fill="#7f1d1d">A 알 수 없음 (격리됨)</text>
+
+    <rect x="870" y="322" width="290" height="74" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="886" y="352" fill="#14532d">Q 내 이름이 뭐야?</text>
+    <text x="886" y="378" fill="#14532d">A 홍길동 (기억함)</text>
+  </g>
+  <line x1="542" y1="359" x2="866" y2="359" stroke="#475569" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#a)"/>
+  <text x="704" y="348" text-anchor="middle" font-size="15" fill="#475569">같은 thread_id → 이력 누적</text>
+
+  <text x="640" y="530" text-anchor="middle" font-size="16" fill="#713f12">thread_id가 다르면 상태가 섞이지 않음</text>
+
+  <!-- Number badges -->
+  <g fill="#f97316">
+    <circle cx="252" cy="324" r="18"/>
+    <circle cx="562" cy="430" r="18"/>
+    <circle cx="872" cy="324" r="18"/>
+  </g>
+  <g fill="#ffffff" font-size="21" font-weight="700" text-anchor="middle">
+    <text x="252" y="331">1</text>
+    <text x="562" y="437">2</text>
+    <text x="872" y="331">3</text>
+  </g>
+
+  <!-- Summary -->
+  <rect x="40" y="565" width="1200" height="135" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <g fill="#334155" font-size="18">
+    <text x="64" y="601">① user_a_session : 이름(홍길동)을 말하면 체크포인터에 대화가 저장됨</text>
+    <text x="64" y="630">② user_b_session : 별도 스레드라 A의 대화가 없어 이름을 알 수 없음 (스레드 격리)</text>
+    <text x="64" y="659">③ user_a_session 재호출 : 저장된 이력이 add_messages로 이어져 이름을 기억</text>
+    <text x="64" y="686" font-size="16" fill="#64748b">※ AI 답변은 예시이며, 실제 Gemini 응답은 실행마다 달라질 수 있음</text>
+  </g>
+</svg>

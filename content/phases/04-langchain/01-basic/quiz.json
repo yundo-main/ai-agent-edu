@@ -1,0 +1,43 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "LCEL 체인에서 | 연산자의 의미는?",
+      "options": [
+        "비트 OR",
+        "앞 부품의 출력을 다음 부품의 입력으로",
+        "병렬 실행",
+        "조건 분기"
+      ],
+      "answer": 1,
+      "explain": "셸 파이프처럼 앞 출력이 다음 입력이 됩니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "StrOutputParser가 하는 일은?",
+      "options": [
+        "프롬프트 생성",
+        "AIMessage에서 문자열만 추출",
+        "모델 호출",
+        "JSON 검증"
+      ],
+      "answer": 1,
+      "explain": "메시지 객체의 content만 꺼냅니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "FakeListChatModel을 쓰는 이유는?",
+      "options": [
+        "더 똑똑해서",
+        "키·비용 없이 체인 구조를 확인하려고",
+        "속도 측정",
+        "보안 테스트"
+      ],
+      "answer": 1,
+      "explain": "구조는 실제 모델과 같으므로 먼저 흐름을 봅니다."
+    }
+  ]
+}

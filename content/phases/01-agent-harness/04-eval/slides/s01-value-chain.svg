@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect x="0" y="0" width="1280" height="720" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1280" height="8" fill="#1769aa"/>
+  <text x="80" y="72" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="34" font-weight="700" fill="#122033">평가 — 가치 사슬의 마지막 층</text>
+  <text x="80" y="108" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="18" fill="#516174">기록 → 통제 → 관측 → 평가. 01~03이 만든 기록을 평가가 소비한다</text>
+
+  <!-- 사슬 4단계 -->
+  <rect x="90" y="170" width="260" height="120" rx="8" fill="#ffffff" stroke="#c9d5e1"/>
+  <text x="120" y="210" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="22" font-weight="700" fill="#1769aa">01 기록</text>
+  <text x="120" y="242" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#516174">run_agent → HarnessResult</text>
+  <text x="120" y="266" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#516174">status·elapsed_ms·logs</text>
+
+  <text x="360" y="240" font-family="ui-monospace,Menlo,monospace" font-size="28" fill="#1769aa">→</text>
+  <rect x="390" y="170" width="260" height="120" rx="8" fill="#ffffff" stroke="#c9d5e1"/>
+  <text x="420" y="210" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="22" font-weight="700" fill="#1769aa">02 통제</text>
+  <text x="420" y="242" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#516174">승인 게이트 (HITL)</text>
+  <text x="420" y="266" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#516174">거절이면 agent 미호출</text>
+
+  <text x="660" y="240" font-family="ui-monospace,Menlo,monospace" font-size="28" fill="#1769aa">→</text>
+  <rect x="690" y="170" width="260" height="120" rx="8" fill="#ffffff" stroke="#c9d5e1"/>
+  <text x="720" y="210" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="22" font-weight="700" fill="#1769aa">03 관측</text>
+  <text x="720" y="242" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#516174">기록을 표준 span으로</text>
+  <text x="720" y="266" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#516174">검색·집계 가능한 형식</text>
+
+  <text x="960" y="240" font-family="ui-monospace,Menlo,monospace" font-size="28" fill="#1a7f4b">→</text>
+  <rect x="990" y="170" width="200" height="120" rx="8" fill="#ffffff" stroke="#1a7f4b" stroke-width="2"/>
+  <text x="1020" y="210" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="22" font-weight="700" fill="#1a7f4b">04 평가</text>
+  <text x="1020" y="242" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#516174">기록을 소비해 채점</text>
+
+  <!-- 기록이 평가의 입력 -->
+  <rect x="90" y="340" width="1100" height="240" rx="8" fill="#ffffff" stroke="#c9d5e1"/>
+  <text x="120" y="380" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="20" font-weight="700" fill="#122033">"평가 가능성"의 실체</text>
+
+  <text x="120" y="424" font-family="ui-monospace,Menlo,'SF Mono',monospace" font-size="16" fill="#122033">r = run_agent("harness를 한 단어로?")</text>
+  <text x="120" y="456" font-family="ui-monospace,Menlo,'SF Mono',monospace" font-size="16" fill="#516174">→ r.output = "마구(馬具)"   ← 이것이 judge의 입력</text>
+
+  <text x="120" y="500" font-family="ui-monospace,Menlo,'SF Mono',monospace" font-size="16" fill="#122033">judge = run_agent("응답을 1~5점으로: " + r.output)</text>
+  <text x="120" y="532" font-family="ui-monospace,Menlo,'SF Mono',monospace" font-size="16" fill="#516174">→ score = 5                ← 평가 실행도 기록된다</text>
+
+  <text x="80" y="680" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" fill="#516174">Harness Engineering · 04 · 평가</text>
+  <text x="1200" y="680" text-anchor="end" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" font-weight="600" fill="#516174">01</text>
+</svg>

@@ -1,0 +1,80 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "'로드'와 '적용'의 차이는?",
+      "options": [
+        "같은 말이다",
+        "적용은 본문을 프롬프트에 주입하는 것",
+        "로드가 더 늦다",
+        "적용은 파일 복사"
+      ],
+      "answer": 1,
+      "explain": "읽어 온 절차를 system으로 주입해야 행동이 바뀝니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "build_prompt가 스킬 본문을 넣는 위치는?",
+      "options": [
+        "user 메시지",
+        "system 메시지",
+        "tool 결과",
+        "assistant 메시지"
+      ],
+      "answer": 1,
+      "explain": "절차는 system, 대상 작업물은 user에 둡니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "다른 LLM으로 바꾸려면?",
+      "options": [
+        "스킬을 다시 작성",
+        "agent 인자만 교체",
+        "skills/ 삭제",
+        "description 수정"
+      ],
+      "answer": 1,
+      "explain": "같은 시그니처의 백엔드면 그대로 교체됩니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "API 키가 없을 때 svg 실습은?",
+      "options": [
+        "가짜 SVG를 만든다",
+        "status=error로 솔직하게 실패",
+        "빈 파일을 저장",
+        "무한 재시도"
+      ],
+      "answer": 1,
+      "explain": "가짜 출력은 만들지 않습니다."
+    },
+    {
+      "type": "reflect",
+      "label": "Q1",
+      "question": "system 말고 user 메시지로 주입하면 어떻게 될까?",
+      "answer": [
+        "동작은 한다 — 다만 절차가 뒤로 갈수록 무게를 잃고 다른 지시에 밀린다"
+      ]
+    },
+    {
+      "type": "reflect",
+      "label": "Q2",
+      "question": "출처를 모르는 스킬을 그대로 쓰면?",
+      "answer": [
+        "프롬프트 인젝션 경로 — 스킬도 입력이다. 신뢰할 수 있는 것만 배포"
+      ]
+    },
+    {
+      "type": "reflect",
+      "label": "Q3",
+      "question": "다른 모델/백엔드로 바꾸려면?",
+      "answer": [
+        "agent 인자만 교체 — 스킬은 텍스트라 모델에 종속되지 않는다"
+      ]
+    }
+  ]
+}

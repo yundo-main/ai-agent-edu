@@ -1,0 +1,56 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "일상 대화 질문이 가는 경로는?",
+      "options": [
+        "retrieve",
+        "general_chat",
+        "fallback",
+        "rewrite_query"
+      ],
+      "answer": 1,
+      "explain": "router가 chat으로 분류하면 검색 없이 답합니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "generate로 가는 조건은?",
+      "options": [
+        "질문 주제가 가게 관련",
+        "판정 결과 관련 문서가 있음",
+        "재시도 2회 이후",
+        "항상"
+      ],
+      "answer": 1,
+      "explain": "기준은 검색된 문서에 답이 있는가입니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "MAX_RETRIES=2일 때 최대 검색 횟수는?",
+      "options": [
+        "2번",
+        "3번",
+        "무제한",
+        "1번"
+      ],
+      "answer": 1,
+      "explain": "첫 검색 포함 최대 3번입니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "fallback 노드의 역할은?",
+      "options": [
+        "답을 지어낸다",
+        "'정보 없음'을 안내하고 문의를 유도한다",
+        "재검색",
+        "일상 대화"
+      ],
+      "answer": 1,
+      "explain": "근거가 없을 때 지어내지 않고 솔직하게 안내합니다."
+    }
+  ]
+}

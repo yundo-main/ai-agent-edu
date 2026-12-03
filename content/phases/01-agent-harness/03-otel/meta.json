@@ -1,0 +1,34 @@
+{
+  "source": "agent-harness/03_otel",
+  "subtitle": "span · exporter",
+  "run": "cd 03_otel && python3 main.py",
+  "files": [
+    {
+      "name": "main.py",
+      "role": "main"
+    },
+    {
+      "name": "otel.py",
+      "role": "new"
+    },
+    {
+      "name": "requirements-otel.txt",
+      "role": "new"
+    },
+    {
+      "name": "agent_harness.py",
+      "role": "vendored",
+      "from": "01_basic"
+    },
+    {
+      "name": "deepseek_agent.py",
+      "role": "vendored",
+      "from": "01_basic"
+    },
+    {
+      "name": "hitl.py",
+      "role": "vendored",
+      "from": "02_hitl"
+    }
+  ]
+}

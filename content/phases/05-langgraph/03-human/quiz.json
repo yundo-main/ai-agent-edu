@@ -1,0 +1,56 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "interrupt_before=['send_email']의 효과는?",
+      "options": [
+        "send_email 이후 멈춤",
+        "send_email 직전에 상태 저장 후 멈춤",
+        "send_email 생략",
+        "오류 발생"
+      ],
+      "answer": 1,
+      "explain": "해당 노드 실행 직전에 멈춥니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "멈춘 그래프를 재개하는 호출은?",
+      "options": [
+        "app.invoke(새 입력)",
+        "app.invoke(None, 같은 config)",
+        "app.compile()",
+        "app.stream()"
+      ],
+      "answer": 1,
+      "explain": "새 입력 없이 같은 thread_id로 호출하면 이어서 실행합니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "멈춘 상태를 보관하는 것은?",
+      "options": [
+        "thread_id",
+        "MemorySaver(체크포인터)",
+        "State 클래스",
+        "Edge"
+      ],
+      "answer": 1,
+      "explain": "체크포인터가 State를 저장하고 thread_id가 어느 것을 이을지 가리킵니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "사용자가 no를 입력하면?",
+      "options": [
+        "send_email이 실행된다",
+        "재개하지 않아 send_email이 실행되지 않는다",
+        "처음부터 다시 실행",
+        "오류"
+      ],
+      "answer": 1,
+      "explain": "재개 호출을 하지 않으므로 비가역 노드가 실행되지 않습니다."
+    }
+  ]
+}

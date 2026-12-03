@@ -1,0 +1,43 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "Harness Engineering이 설계하는 대상은?",
+      "options": [
+        "모델의 가중치",
+        "모델의 실행을 감싸는 환경",
+        "프롬프트 문구",
+        "학습 데이터"
+      ],
+      "answer": 1,
+      "explain": "모델 자체가 아니라 모델 실행을 통제·관측·평가하는 바깥 환경을 설계합니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "harness의 세 축이 아닌 것은?",
+      "options": [
+        "통제",
+        "관측",
+        "평가 가능성",
+        "모델 경량화"
+      ],
+      "answer": 3,
+      "explain": "통제·관측·평가 가능성이 세 축입니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "API 키를 두는 올바른 위치는?",
+      "options": [
+        "main.py 상단 상수",
+        "슬라이드 예시 코드",
+        ".env / 환경변수",
+        "로그 메시지"
+      ],
+      "answer": 2,
+      "explain": "키는 .env(또는 환경변수)에만 두고 git·배포에서 제외합니다."
+    }
+  ]
+}

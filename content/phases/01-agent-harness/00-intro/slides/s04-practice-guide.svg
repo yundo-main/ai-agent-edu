@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img">
+<rect width="1280" height="720" fill="#f8fafc"/>
+<rect width="1280" height="10" fill="#1769aa"/>
+<text x="60" y="78" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="36" font-weight="700" fill="#122033" xml:space="preserve" style="white-space:pre">실습 가이드</text>
+<text x="60" y="112" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="19" font-weight="400" fill="#516174" xml:space="preserve" style="white-space:pre">순서대로 실행하며 status · elapsed_ms · 보고서를 확인한다 (각 단계 main.py)</text>
+
+<!-- 0: 환경 설정 -->
+<rect x="60" y="140" width="56" height="94" rx="12" fill="#e6f1fa" stroke="#1769aa" stroke-width="2"/>
+<text x="88" y="196" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="30" font-weight="700" fill="#1769aa" text-anchor="middle" xml:space="preserve" style="white-space:pre">0</text>
+<text x="130" y="168" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="19" font-weight="700" fill="#122033" xml:space="preserve" style="white-space:pre">환경 설정</text>
+<rect x="130" y="178" width="640" height="48" rx="8" fill="#122033"/>
+<text x="146" y="207" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#e6edf5" xml:space="preserve" style="white-space:pre">cp .env.example .env   # DEEPSEEK_API_KEY= 뒤에 키 입력</text>
+<text x="790" y="168" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="16" font-weight="600" fill="#516174" xml:space="preserve" style="white-space:pre">키는 .env에만 저장 (git 제외)</text>
+
+<!-- 1: 기본 harness -->
+<rect x="60" y="250" width="56" height="94" rx="12" fill="#e6f1fa" stroke="#1769aa" stroke-width="2"/>
+<text x="88" y="306" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="30" font-weight="700" fill="#1769aa" text-anchor="middle" xml:space="preserve" style="white-space:pre">1</text>
+<text x="130" y="278" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="19" font-weight="700" fill="#122033" xml:space="preserve" style="white-space:pre">기본 harness (01_basic)</text>
+<rect x="130" y="288" width="640" height="48" rx="8" fill="#122033"/>
+<text x="146" y="317" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#e6edf5" xml:space="preserve" style="white-space:pre">python3 01_basic/main.py</text>
+<text x="790" y="278" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="16" font-weight="600" fill="#516174" xml:space="preserve" style="white-space:pre">[보고서] 직접호출 vs run_agent</text>
+
+<!-- 2: HITL -->
+<rect x="60" y="360" width="56" height="94" rx="12" fill="#e6f1fa" stroke="#1769aa" stroke-width="2"/>
+<text x="88" y="416" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="30" font-weight="700" fill="#1769aa" text-anchor="middle" xml:space="preserve" style="white-space:pre">2</text>
+<text x="130" y="388" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="19" font-weight="700" fill="#122033" xml:space="preserve" style="white-space:pre">HITL 게이트 (02_hitl)</text>
+<rect x="130" y="398" width="640" height="48" rx="8" fill="#122033"/>
+<text x="146" y="427" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#e6edf5" xml:space="preserve" style="white-space:pre">HITL_AUTO=deny python3 02_hitl/main.py</text>
+<text x="790" y="388" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="16" font-weight="600" fill="#516174" xml:space="preserve" style="white-space:pre">거절 → denied, 승인 → ok</text>
+
+<!-- 3: OTel -->
+<rect x="60" y="470" width="56" height="94" rx="12" fill="#e6f1fa" stroke="#1769aa" stroke-width="2"/>
+<text x="88" y="526" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="30" font-weight="700" fill="#1769aa" text-anchor="middle" xml:space="preserve" style="white-space:pre">3</text>
+<text x="130" y="498" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="19" font-weight="700" fill="#122033" xml:space="preserve" style="white-space:pre">OTel 관측 (03_otel)</text>
+<rect x="130" y="508" width="640" height="48" rx="8" fill="#122033"/>
+<text x="146" y="537" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#e6edf5" xml:space="preserve" style="white-space:pre">pip install -r requirements-otel.txt &amp;&amp; python3 03_otel/main.py</text>
+<text x="790" y="498" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="16" font-weight="600" fill="#516174" xml:space="preserve" style="white-space:pre">span이 한 줄 요약으로 출력됨</text>
+
+<!-- 4: 평가 -->
+<rect x="60" y="580" width="56" height="94" rx="12" fill="#e9f7ef" stroke="#1a7f4b" stroke-width="2"/>
+<text x="88" y="636" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="30" font-weight="700" fill="#1a7f4b" text-anchor="middle" xml:space="preserve" style="white-space:pre">4</text>
+<text x="130" y="608" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="19" font-weight="700" fill="#122033" xml:space="preserve" style="white-space:pre">평가 (04_eval, 완성형)</text>
+<rect x="130" y="618" width="640" height="48" rx="8" fill="#122033"/>
+<text x="146" y="647" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#e6edf5" xml:space="preserve" style="white-space:pre">python3 04_eval/main.py</text>
+<text x="790" y="608" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="16" font-weight="600" fill="#1a7f4b" xml:space="preserve" style="white-space:pre">judge 채점 → 평균 점수까지 완성</text>
+
+<text x="60" y="700" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="16" font-weight="400" fill="#516174" xml:space="preserve" style="white-space:pre">Harness Engineering · 00 · 전체 개요</text>
+<text x="1220" y="700" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="16" font-weight="600" fill="#516174" text-anchor="end" xml:space="preserve" style="white-space:pre">04</text>
+</svg>

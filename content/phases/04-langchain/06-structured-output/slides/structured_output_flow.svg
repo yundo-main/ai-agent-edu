@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1080" width="1120" height="1080" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .code { font-family: 'SF Mono', Menlo, Consolas, 'D2Coding', monospace; font-size: 11px; fill: #1e293b; white-space: pre; }
+      .hdr  { font-size: 11px; fill: #64748b; }
+      .str  { fill: #b45309; }
+      .cls  { fill: #0369a1; }
+      .cmt  { fill: #64748b; }
+      .kw   { fill: #be185d; }
+      .ttlL { font-size: 14px; font-weight: 600; fill: #1e293b; }
+      .subL { font-size: 11px; fill: #64748b; }
+    </style>
+  </defs>
+  <rect width="1120" height="1080" fill="#ffffff"/>
+
+  <!-- ===== 실행 명령 ===== -->
+  <rect x="40" y="18" width="360" height="34" rx="17" fill="#0f172a"/>
+  <text class="code" x="220" y="40" style="text-anchor:middle;fill:#e2e8f0;font-size:12px">$ python structured_output.py</text>
+  <text class="subL" x="416" y="40">입력: 개념 이름(L104) → 출력: ConceptCard 객체</text>
+
+  <!-- ===== 설계도: ConceptCard ===== -->
+  <text class="hdr" x="40" y="82" style="font-size:12px">[1단계] 받고 싶은 형식 정의 — ④ 객체의 설계도</text>
+  <rect x="40" y="90" width="980" height="132" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="hdr" x="56" y="108">L56–61 · ConceptCard (Pydantic) — 필드 이름과 타입이 곧 AI가 채워야 할 답변 형식</text>
+  <line x1="56" y1="116" x2="1004" y2="116" stroke="#e2e8f0"/>
+  <g class="code" xml:space="preserve">
+    <text class="code" x="56" y="134"><tspan class="kw">class</tspan> <tspan class="cls">ConceptCard</tspan>(BaseModel):</text>
+    <text class="code" x="56" y="150">    name: str          = Field(description=<tspan class="str">"설명하는 개념의 이름"</tspan>)</text>
+    <text class="code" x="56" y="165">    summary: str       = Field(description=<tspan class="str">"개념을 한 문장으로 요약"</tspan>)</text>
+    <text class="code" x="56" y="180">    analogy: str       = Field(description=<tspan class="str">"초등학생도 이해할 수 있는 쉬운 비유"</tspan>)</text>
+    <text class="code" x="56" y="195">    difficulty: int    = Field(description=<tspan class="str">"이해 난이도. 1(매우 쉬움) ~ 5(매우 어려움)"</tspan>, ge=<tspan class="str">1</tspan>, le=<tspan class="str">5</tspan>)   <tspan class="cmt"># 범위 검사</tspan></text>
+    <text class="code" x="56" y="210">    keywords: List[str] = Field(description=<tspan class="str">"핵심 키워드 3개"</tspan>)</text>
+  </g>
+
+  <!-- ===== 단계 노드 ===== -->
+  <g stroke-width="1.5">
+    <rect x="40" y="250" width="980" height="54" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+    <rect x="40" y="330" width="980" height="54" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <rect x="40" y="410" width="980" height="54" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="40" y="490" width="980" height="54" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <rect x="40" y="570" width="980" height="54" rx="10" fill="#fce7f3" stroke="#db2777"/>
+  </g>
+
+  <text class="ttlL" x="56" y="274">① 질문 입력 (L104)</text>
+  <text class="subL" x="56" y="292">프롬프트의 {concept} 변수에 들어갈 값</text>
+  <text class="code" x="1004" y="282" style="text-anchor:end">concept_query = <tspan class="str">"네트워크 라우터 (Router)"</tspan></text>
+
+  <text class="ttlL" x="56" y="354">② 프롬프트 (L93–96)</text>
+  <text class="subL" x="56" y="372">역할과 요청만 작성 · 출력 형식은 코드(ConceptCard)가 지정</text>
+  <text class="code" x="1004" y="362" style="text-anchor:end">ChatPromptTemplate.from_template(<tspan class="str">"… 개념: {concept}"</tspan>)</text>
+
+  <text class="ttlL" x="56" y="434">③ 구조화된 모델 (L75–87)</text>
+  <text class="subL" x="56" y="452">일반 모델에 출력 형식을 연결 · 파서(StrOutputParser) 불필요</text>
+  <text class="code" x="1004" y="442" style="text-anchor:end">structured_llm = llm.with_structured_output(ConceptCard)</text>
+
+  <text class="ttlL" x="56" y="514">④ ConceptCard 객체 (L100–110)</text>
+  <text class="subL" x="56" y="532">chain = prompt | structured_llm · 이때 실제 API 요청 · 문자열이 아닌 객체 반환</text>
+  <text class="code" x="1004" y="522" style="text-anchor:end">card = chain.invoke({<tspan class="str">"concept"</tspan>: concept_query})</text>
+
+  <text class="ttlL" x="56" y="594">⑤ 필드별 활용 (L115–125)</text>
+  <text class="subL" x="56" y="612">필드에 바로 접근 · JSON 변환 가능</text>
+  <text class="code" x="1004" y="602" style="text-anchor:end">card.difficulty · card.keywords · card.model_dump_json()</text>
+
+  <g stroke="#64748b" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="530" y1="304" x2="530" y2="328"/>
+    <line x1="530" y1="384" x2="530" y2="408"/>
+    <line x1="530" y1="464" x2="530" y2="488"/>
+    <line x1="530" y1="544" x2="530" y2="568"/>
+  </g>
+
+  <rect x="40" y="640" width="980" height="26" rx="13" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text class="subL" x="56" y="657" style="fill:#991b1b">except Exception (L127): 키 오류 · 429 크레딧 소진 · 형식 검증 오류 → [오류 발생] 출력 · 키가 없으면 L68에서 안내 후 종료</text>
+
+  <!-- ===== 04 vs 06 비교 ===== -->
+  <text class="hdr" x="40" y="702" style="font-size:12px">04단계(문자열)와 06단계(구조화)의 차이</text>
+  <rect x="40" y="712" width="480" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="hdr" x="56" y="730">04단계 · StrOutputParser → 문자열</text>
+  <line x1="56" y1="738" x2="504" y2="738" stroke="#e2e8f0"/>
+  <g class="code" xml:space="preserve">
+    <text class="code" x="56" y="756">chain = prompt | model | StrOutputParser()</text>
+    <text class="code" x="56" y="774">→ <tspan class="str">"…난이도는 3점쯤이에요…"</tspan>   <tspan class="cmt">(str)</tspan></text>
+    <text class="code cmt" x="56" y="796"># 값이 필요하면 코드가 문장에서 직접 찾아야 함</text>
+  </g>
+  <rect x="540" y="712" width="480" height="100" rx="8" fill="#f8fafc" stroke="#16a34a"/>
+  <text class="hdr" x="556" y="730">06단계 · with_structured_output → 객체</text>
+  <line x1="556" y1="738" x2="1004" y2="738" stroke="#e2e8f0"/>
+  <g class="code" xml:space="preserve">
+    <text class="code" x="556" y="756">chain = prompt | llm.with_structured_output(ConceptCard)</text>
+    <text class="code" x="556" y="774">→ <tspan class="cls">ConceptCard</tspan>(name=…, difficulty=<tspan class="str">2</tspan>, …)</text>
+    <text class="code cmt" x="556" y="796"># card.difficulty 로 바로 접근 · 타입/범위(1~5) 자동 검증</text>
+  </g>
+
+  <!-- ===== 실행 결과 ===== -->
+  <text class="hdr" x="40" y="846" style="font-size:12px">[실행 결과] python structured_output.py — Gemini 정상 응답 (발췌)</text>
+  <rect x="40" y="856" width="980" height="170" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g class="code" xml:space="preserve">
+    <text class="code" x="56" y="878">=== [구조화된 출력] 개념 카드 요청: '네트워크 라우터 (Router)' ===</text>
+    <text class="code" x="56" y="902">[타입] <tspan class="cls">ConceptCard</tspan></text>
+    <text class="code" x="56" y="918">이름     : 네트워크 라우터 (Router)</text>
+    <text class="code" x="56" y="934">요약     : 인터넷 데이터를 올바른 길로 안내하는 장치입니다.</text>
+    <text class="code" x="56" y="950">비유     : 마치 우체국에서 편지를 받아서 주소에 맞게 정확한 곳으로 보내주는 것처럼 … 길을 찾아주는 역할을 해요.</text>
+    <text class="code" x="56" y="966">난이도   : <tspan class="str">★★☆☆☆ (2/5)</tspan></text>
+    <text class="code" x="56" y="982">키워드   : 인터넷, 데이터, 길찾기</text>
+    <text class="code cmt" x="56" y="1008"># 이어서 [JSON 변환] 출력(model_dump_json) · 응답 내용은 실행할 때마다 달라질 수 있음</text>
+  </g>
+
+  <!-- ===== 범례 ===== -->
+  <text class="hdr" x="40" y="1050">06단계는 AI의 답을 문자열이 아닌 "정해진 형식의 객체"로 받아, 화면 표시 · 저장 · 전달에 바로 쓰게 합니다.</text>
+  <text class="hdr" x="40" y="1066">허용값 제한(Literal) · 재시도 · 실패 사례는 risk_summary.py 와 risk_summary_flow.svg 를 참고하세요.</text>
+</svg>

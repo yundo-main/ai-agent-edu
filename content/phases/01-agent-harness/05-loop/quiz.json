@@ -1,0 +1,56 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "max_iterations가 없으면 생길 수 있는 문제는?",
+      "options": [
+        "응답이 짧아진다",
+        "무한 반복으로 비용이 폭주한다",
+        "OTel이 꺼진다",
+        "HITL이 생략된다"
+      ],
+      "answer": 1,
+      "explain": "완료 신호가 안 오면 영원히 호출하게 됩니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "루프의 각 스텝은 무엇을 통과하나?",
+      "options": [
+        "run_full_gate (게이트+관측)",
+        "agent 직접 호출",
+        "judge",
+        "call_tool"
+      ],
+      "answer": 0,
+      "explain": "어떤 스텝도 승인 게이트를 우회하지 않습니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "phase=explore에서 write_file을 호출하면?",
+      "options": [
+        "실행된다",
+        "ToolScopeError로 실행 전 차단",
+        "경고만 출력",
+        "사람에게 묻는다"
+      ],
+      "answer": 1,
+      "explain": "허용 목록 밖 도구는 앱 코드가 실행 전에 거부합니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "루프가 'done'으로 끝나는 조건은?",
+      "options": [
+        "max_iterations 도달",
+        "응답이 FINAL:로 시작",
+        "status=denied",
+        "judge 점수 5점"
+      ],
+      "answer": 1,
+      "explain": "DONE_MARKER(FINAL:)로 시작하는 응답이 오면 목표 달성으로 봅니다."
+    }
+  ]
+}

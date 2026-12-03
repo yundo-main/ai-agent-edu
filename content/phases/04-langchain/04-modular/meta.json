@@ -1,0 +1,23 @@
+{
+  "source": "langchain-1.1/04_modular",
+  "run": "cd 04_modular && python3 modular_main.py",
+  "files": [
+    {
+      "name": "modular_main.py",
+      "role": "main"
+    },
+    {
+      "name": "modular_llm.py",
+      "role": "new"
+    },
+    {
+      "name": "modular_parser.py",
+      "role": "new"
+    },
+    {
+      "name": "modular_prompt.py",
+      "role": "new"
+    }
+  ],
+  "subtitle": "프롬프트 · 모델 · 파서 파일 분리"
+}

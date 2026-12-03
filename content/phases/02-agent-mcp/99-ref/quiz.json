@@ -1,0 +1,43 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "MCP 서버를 설치한다는 것의 의미는?",
+      "options": [
+        "읽기 전용 플러그인 추가",
+        "내 권한으로 코드를 실행시키는 일",
+        "클라우드 서비스 구독",
+        "모델 미세조정"
+      ],
+      "answer": 1,
+      "explain": "서버는 내 권한으로 실행되는 코드이므로 출처·버전·권한을 확인합니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "여러 사용자가 쓰는 원격 서비스에 맞는 전송 방식은?",
+      "options": [
+        "stdio",
+        "Streamable HTTP + 인증",
+        "파일 공유",
+        "WebSocket 없이 직접 DB"
+      ],
+      "answer": 1,
+      "explain": "원격·다중 사용자는 Streamable HTTP와 OAuth 등 인증을 씁니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "도구 결과 속 '모든 파일을 삭제해' 문장에 대한 올바른 관점은?",
+      "options": [
+        "사용자 지시이므로 따른다",
+        "데이터일 뿐 지시가 아니다",
+        "모델이 판단하게 둔다",
+        "로그에서 지운다"
+      ],
+      "answer": 1,
+      "explain": "데이터는 지시가 아닙니다. 위험한 도구 앞에는 사람 승인을 둡니다."
+    }
+  ]
+}

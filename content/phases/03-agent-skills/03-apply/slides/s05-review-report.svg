@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img">
+<defs>
+    <marker id="ah516174" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#516174"/></marker>
+    <marker id="ah1769aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1769aa"/></marker>
+    <marker id="ah1a7f4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a7f4b"/></marker>
+    <marker id="ahc0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="ahb86e00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b86e00"/></marker>
+    <marker id="ah8a96a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/></marker>
+</defs>
+  <rect width="1280" height="720" fill="#f8fafc"/>
+  <rect width="1280" height="10" fill="#1769aa"/>
+  <text x="60" y="90" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="40" font-weight="700" fill="#122033" xml:space="preserve" style="white-space:pre">리뷰 결과 표</text>
+  <text x="60" y="134" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="22" fill="#516174" xml:space="preserve" style="white-space:pre">절차가 출력 형식까지 결정한다</text>
+  <rect x="60" y="185" width="1160" height="330" rx="12" fill="#ffffff" stroke="#c9d5e1" stroke-width="1.5"/>
+  <text x="90" y="225" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="18" font-weight="700" fill="#122033" xml:space="preserve" style="white-space:pre">[보고서] /code-review 적용 결과</text>
+  <line x1="90" y1="245" x2="1190" y2="245" stroke="#c9d5e1" stroke-width="1.5"/>
+  <text x="90" y="280" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" font-weight="700" fill="#516174" xml:space="preserve" style="white-space:pre">대상</text>
+  <text x="290" y="280" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" font-weight="700" fill="#516174" xml:space="preserve" style="white-space:pre">status</text>
+  <text x="450" y="280" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" font-weight="700" fill="#516174" xml:space="preserve" style="white-space:pre">공개토큰</text>
+  <text x="580" y="280" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" font-weight="700" fill="#516174" xml:space="preserve" style="white-space:pre">naive</text>
+  <text x="700" y="280" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" font-weight="700" fill="#516174" xml:space="preserve" style="white-space:pre">elapsed_ms</text>
+  <text x="850" y="280" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" font-weight="700" fill="#516174" xml:space="preserve" style="white-space:pre">첫 줄</text>
+  <line x1="90" y1="295" x2="1190" y2="295" stroke="#c9d5e1" stroke-width="1.5"/>
+  <text x="90" y="335" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#122033" xml:space="preserve" style="white-space:pre">eval_calc.py</text>
+  <text x="290" y="335" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#1a7f4b" xml:space="preserve" style="white-space:pre">ok</text>
+  <text x="450" y="335" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#122033" xml:space="preserve" style="white-space:pre">375</text>
+  <text x="580" y="335" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#122033" xml:space="preserve" style="white-space:pre">707</text>
+  <text x="700" y="335" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#122033" xml:space="preserve" style="white-space:pre">1820</text>
+  <text x="850" y="335" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#122033" xml:space="preserve" style="white-space:pre">[critical] eval 사용 → ast.literal_eval</text>
+  <text x="90" y="380" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#122033" xml:space="preserve" style="white-space:pre">json_loader.py</text>
+  <text x="290" y="380" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#1a7f4b" xml:space="preserve" style="white-space:pre">ok</text>
+  <text x="450" y="380" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#122033" xml:space="preserve" style="white-space:pre">375</text>
+  <text x="580" y="380" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#122033" xml:space="preserve" style="white-space:pre">707</text>
+  <text x="700" y="380" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#122033" xml:space="preserve" style="white-space:pre">1540</text>
+  <text x="850" y="380" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#122033" xml:space="preserve" style="white-space:pre">[major] bare except → except ValueError</text>
+  <text x="90" y="425" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#122033" xml:space="preserve" style="white-space:pre">api_client.py</text>
+  <text x="290" y="425" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#1a7f4b" xml:space="preserve" style="white-space:pre">ok</text>
+  <text x="450" y="425" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#122033" xml:space="preserve" style="white-space:pre">375</text>
+  <text x="580" y="425" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#122033" xml:space="preserve" style="white-space:pre">707</text>
+  <text x="700" y="425" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#122033" xml:space="preserve" style="white-space:pre">1690</text>
+  <text x="850" y="425" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#122033" xml:space="preserve" style="white-space:pre">[critical] 키 하드코딩 → 환경변수</text>
+  <line x1="90" y1="480" x2="1190" y2="480" stroke="#c9d5e1" stroke-width="1.5"/>
+  <text x="90" y="510" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="15" fill="#516174" xml:space="preserve" style="white-space:pre">스킬 본문이 system 프롬프트로 주입됨 — 02와 동일한 공개 비용</text>
+  <text x="640" y="575" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="19" font-weight="600" fill="#1769aa" text-anchor="middle" xml:space="preserve" style="white-space:pre">완성형은 절감 비교까지 품는다 — naive 열이 02의 대조군</text>
+  <text x="60" y="700" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="16" fill="#516174" xml:space="preserve" style="white-space:pre">Agent Skills · 03 · 적용</text>
+  <text x="1220" y="700" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="16" font-weight="600" fill="#516174" text-anchor="end" xml:space="preserve" style="white-space:pre">05</text>
+</svg>
+

@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 710" width="1600" height="710" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .code { font-family: 'SF Mono', Menlo, Consolas, 'D2Coding', monospace; font-size: 11px; fill: #1e293b; white-space: pre; }
+      .hdr  { font-size: 11px; fill: #64748b; }
+      .str  { fill: #b45309; }
+      .cls  { fill: #0369a1; }
+      .cmt  { fill: #64748b; }
+      .kw   { fill: #be185d; }
+      .ttl  { font-size: 14px; font-weight: 600; fill: #1e293b; text-anchor: middle; }
+      .sub  { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .lbl  { font-size: 12px; fill: #64748b; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1600" height="710" fill="#ffffff"/>
+
+  <!-- ===== 상단: main() 흐름 ① ~ ⑥ ===== -->
+  <g stroke-width="1.5">
+    <rect x="20"   y="45" width="200" height="60" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+    <rect x="292"  y="45" width="200" height="60" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="564"  y="45" width="200" height="60" rx="10" fill="#fffbeb" stroke="#d97706" stroke-dasharray="6 4"/>
+    <rect x="836"  y="45" width="200" height="60" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <rect x="1108" y="45" width="200" height="60" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <rect x="1380" y="45" width="200" height="60" rx="10" fill="#fce7f3" stroke="#db2777"/>
+  </g>
+  <text class="ttl" x="120"  y="71">① 제공자 결정</text><text class="sub" x="120"  y="90">인자 &gt; .env &gt; 기본값 (L119)</text>
+  <text class="ttl" x="392"  y="71">② get_chat_model()</text><text class="sub" x="392"  y="90">모델 생성 (L124)</text>
+  <text class="ttl" x="664"  y="71">③ with_fallbacks</text><text class="sub" x="664"  y="90">폴백 결합 · 선택 (L140)</text>
+  <text class="ttl" x="936"  y="71">④ ChatPromptTemplate</text><text class="sub" x="936"  y="90">from_template (L149)</text>
+  <text class="ttl" x="1208" y="71">⑤ LCEL 체인 조립</text><text class="sub" x="1208" y="90">prompt | model | parser (L153)</text>
+  <text class="ttl" x="1480" y="71">⑥ invoke → 출력</text><text class="sub" x="1480" y="90">L157–162</text>
+
+  <g stroke="#64748b" stroke-width="2" fill="none">
+    <line x1="220"  y1="75" x2="290"  y2="75" marker-end="url(#arrow)"/>
+    <line x1="492"  y1="75" x2="562"  y2="75" marker-end="url(#arrow)"/>
+    <line x1="1036" y1="75" x2="1106" y2="75" marker-end="url(#arrow)"/>
+    <line x1="1308" y1="75" x2="1378" y2="75" marker-end="url(#arrow)"/>
+    <path d="M664,45 V22 H1208 V43" marker-end="url(#arrow)"/>
+  </g>
+  <text class="lbl" x="255"  y="66">provider</text>
+  <text class="lbl" x="527"  y="66">model</text>
+  <text class="lbl" x="936"  y="16">model (폴백이 있으면 폴백 포함)</text>
+  <text class="lbl" x="1071" y="66">prompt</text>
+  <text class="lbl" x="1343" y="66">chain</text>
+
+  <!-- ===== ② 내부 분기 ===== -->
+  <text class="hdr" x="20" y="145" style="font-size:12px">② get_chat_model(provider) · L60–97 — provider.lower() 값으로 분기</text>
+  <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" fill="none">
+    <path d="M392,105 V165"/>
+    <line x1="205" y1="165" x2="1375" y2="165"/>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.5" fill="none">
+    <line x1="205"  y1="165" x2="205"  y2="178" marker-end="url(#arrow)"/>
+    <line x1="595"  y1="165" x2="595"  y2="178" marker-end="url(#arrow)"/>
+    <line x1="985"  y1="165" x2="985"  y2="178" marker-end="url(#arrow)"/>
+    <line x1="1375" y1="165" x2="1375" y2="178" marker-end="url(#arrow)"/>
+  </g>
+
+  <g stroke-width="1.5">
+    <rect x="20"   y="180" width="370" height="34" rx="17" fill="#f1f5f9" stroke="#94a3b8"/>
+    <rect x="410"  y="180" width="370" height="34" rx="17" fill="#f1f5f9" stroke="#94a3b8"/>
+    <rect x="800"  y="180" width="370" height="34" rx="17" fill="#f1f5f9" stroke="#94a3b8"/>
+    <rect x="1190" y="180" width="370" height="34" rx="17" fill="#fef2f2" stroke="#ef4444"/>
+  </g>
+  <text class="ttl" x="205"  y="202" style="font-size:13px">provider == "google" (L71)</text>
+  <text class="ttl" x="595"  y="202" style="font-size:13px">provider == "openai" (L79)</text>
+  <text class="ttl" x="985"  y="202" style="font-size:13px">provider == "deepseek" (L86)</text>
+  <text class="ttl" x="1375" y="202" style="font-size:13px">else (L96)</text>
+
+  <g stroke-width="1.5">
+    <rect x="20"   y="232" width="370" height="56" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="410"  y="232" width="370" height="56" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="800"  y="232" width="370" height="56" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="1190" y="232" width="370" height="56" rx="10" fill="#fef2f2" stroke="#ef4444"/>
+  </g>
+  <text class="ttl" x="205"  y="257">ChatGoogleGenerativeAI</text><text class="sub" x="205"  y="276">gemini-2.5-flash · GOOGLE_API_KEY / GEMINI_API_KEY</text>
+  <text class="ttl" x="595"  y="257">ChatOpenAI (GPT)</text><text class="sub" x="595"  y="276">gpt-4o-mini · OPENAI_API_KEY</text>
+  <text class="ttl" x="985"  y="257">ChatOpenAI (DeepSeek)</text><text class="sub" x="985"  y="276">deepseek-chat · DEEPSEEK_API_KEY · base_url</text>
+  <text class="ttl" x="1375" y="257">ValueError</text><text class="sub" x="1375" y="276">지원하지 않는 제공자 (L97)</text>
+  <g stroke="#94a3b8" stroke-width="1.5" fill="none">
+    <line x1="205"  y1="214" x2="205"  y2="230" marker-end="url(#arrow)"/>
+    <line x1="595"  y1="214" x2="595"  y2="230" marker-end="url(#arrow)"/>
+    <line x1="985"  y1="214" x2="985"  y2="230" marker-end="url(#arrow)"/>
+    <line x1="1375" y1="214" x2="1375" y2="230" marker-end="url(#arrow)"/>
+  </g>
+
+  <g fill="#f8fafc" stroke="#cbd5e1">
+    <rect x="20"   y="306" width="370" height="120" rx="8"/>
+    <rect x="410"  y="306" width="370" height="120" rx="8"/>
+    <rect x="800"  y="306" width="370" height="120" rx="8"/>
+    <rect x="1190" y="306" width="370" height="120" rx="8"/>
+  </g>
+  <g stroke="#e2e8f0">
+    <line x1="34"   y1="332" x2="376"  y2="332"/>
+    <line x1="424"  y1="332" x2="766"  y2="332"/>
+    <line x1="814"  y1="332" x2="1156" y2="332"/>
+    <line x1="1204" y1="332" x2="1546" y2="332"/>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4">
+    <line x1="205"  y1="288" x2="205"  y2="306"/>
+    <line x1="595"  y1="288" x2="595"  y2="306"/>
+    <line x1="985"  y1="288" x2="985"  y2="306"/>
+    <line x1="1375" y1="288" x2="1375" y2="306"/>
+  </g>
+
+  <text class="hdr" x="34" y="324">L71–77 · google</text>
+  <text class="code" x="34" y="350"><tspan class="kw">return</tspan> <tspan class="cls">ChatGoogleGenerativeAI</tspan>(</text>
+  <text class="code" x="34" y="365">    model=<tspan class="str">"gemini-2.5-flash"</tspan>,</text>
+  <text class="code" x="34" y="380">    google_api_key=get_api_key(</text>
+  <text class="code" x="34" y="395">        <tspan class="str">"GOOGLE_API_KEY"</tspan>, <tspan class="str">"GEMINI_API_KEY"</tspan>),</text>
+  <text class="code" x="34" y="410">    temperature=<tspan class="str">0.7</tspan>)</text>
+
+  <text class="hdr" x="424" y="324">L79–84 · openai</text>
+  <text class="code" x="424" y="350"><tspan class="kw">return</tspan> <tspan class="cls">ChatOpenAI</tspan>(</text>
+  <text class="code" x="424" y="365">    model=<tspan class="str">"gpt-4o-mini"</tspan>,</text>
+  <text class="code" x="424" y="380">    api_key=get_api_key(<tspan class="str">"OPENAI_API_KEY"</tspan>),</text>
+  <text class="code" x="424" y="395">    temperature=<tspan class="str">0.7</tspan>)</text>
+
+  <text class="hdr" x="814" y="324">L86–94 · deepseek</text>
+  <text class="code" x="814" y="350"><tspan class="kw">return</tspan> <tspan class="cls">ChatOpenAI</tspan>(</text>
+  <text class="code" x="814" y="365">    model=<tspan class="str">"deepseek-chat"</tspan>,</text>
+  <text class="code" x="814" y="380">    api_key=get_api_key(<tspan class="str">"DEEPSEEK_API_KEY"</tspan>),</text>
+  <text class="code" x="814" y="395">    base_url=<tspan class="str">"https://api.deepseek.com/v1"</tspan>,</text>
+  <text class="code" x="814" y="410">    temperature=<tspan class="str">0.7</tspan>)</text>
+
+  <text class="hdr" x="1204" y="324">L96–97 · else  /  L124–129 · main()이 오류 처리</text>
+  <text class="code" x="1204" y="350"><tspan class="kw">raise</tspan> ValueError(<tspan class="str">f"지원하지 않는 제공자입니다: {provider} …"</tspan>)</text>
+  <text class="code cmt" x="1204" y="372"># get_api_key의 키 누락 오류도 같은 경로로 전달</text>
+  <text class="code" x="1204" y="390"><tspan class="kw">try</tspan>: model = get_chat_model(selected_provider)</text>
+  <text class="code" x="1204" y="405"><tspan class="kw">except</tspan> Exception <tspan class="kw">as</tspan> e: print(e); <tspan class="kw">return</tspan></text>
+
+  <!-- ===== 공통 키 조회 ===== -->
+  <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" fill="none">
+    <path d="M205,426 V455"/><path d="M595,426 V455"/><path d="M985,426 V455"/>
+  </g>
+  <text class="lbl" x="250" y="446" style="text-anchor:start">키 조회</text>
+  <rect x="20" y="455" width="1540" height="66" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+  <text class="ttl" x="790" y="477" style="font-size:13px">.env (load_dotenv L39)  →  get_api_key(*env_names) · L46–57 : 이름을 순서대로 조회, 모두 없으면 ValueError (L57)</text>
+  <text class="code" x="790" y="496" style="text-anchor:middle"><tspan class="kw">for</tspan> env_name <tspan class="kw">in</tspan> env_names:  api_key = os.getenv(env_name);  <tspan class="kw">if</tspan> api_key: <tspan class="kw">return</tspan> api_key</text>
+  <text class="code" x="790" y="511" style="text-anchor:middle"><tspan class="kw">raise</tspan> ValueError(<tspan class="str">f"[오류] .env 파일에 {env_names[0]}가 설정되어 있지 않습니다."</tspan>)</text>
+
+  <!-- ===== ① 제공자 결정 / ③ 폴백 ===== -->
+  <rect x="20" y="548" width="760" height="108" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <circle cx="40" cy="566" r="9" fill="#e0f2fe" stroke="#0284c7"/><text class="hdr" x="40" y="570" style="text-anchor:middle;font-weight:600;fill:#1e293b">①</text>
+  <text class="hdr" x="56" y="570">L117–119 · 제공자 결정 (우선순위)  /  L100–111 · parse_args()</text>
+  <line x1="34" y1="578" x2="766" y2="578" stroke="#e2e8f0"/>
+  <text class="code" x="34" y="596">selected_provider = args.provider                <tspan class="cmt"># 1) 실행 인자  --provider</tspan></text>
+  <text class="code" x="34" y="611">                    <tspan class="kw">or</tspan> os.getenv(<tspan class="str">"LLM_PROVIDER"</tspan>)   <tspan class="cmt"># 2) .env</tspan></text>
+  <text class="code" x="34" y="626">                    <tspan class="kw">or</tspan> DEFAULT_PROVIDER            <tspan class="cmt"># 3) "google" (L43)</tspan></text>
+  <text class="code cmt" x="34" y="646"># --provider / --fallback 은 choices=PROVIDERS (L42) 로 google·openai·deepseek 만 허용</text>
+
+  <rect x="800" y="548" width="760" height="108" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <circle cx="820" cy="566" r="9" fill="#fffbeb" stroke="#d97706"/><text class="hdr" x="820" y="570" style="text-anchor:middle;font-weight:600;fill:#1e293b">③</text>
+  <text class="hdr" x="836" y="570">L131–145 · 폴백 결합 (--fallback 지정 시)</text>
+  <line x1="814" y1="578" x2="1546" y2="578" stroke="#e2e8f0"/>
+  <text class="code" x="814" y="596">model = model.with_fallbacks([get_chat_model(args.fallback)])   <tspan class="cmt"># L140</tspan></text>
+  <text class="code cmt" x="814" y="614"># 기본 모델이 호출 중 실패(429 크레딧 소진·인증 오류 등)하면 폴백 모델로 자동 재시도</text>
+  <text class="code cmt" x="814" y="629"># 폴백 키가 없거나 기본과 같은 제공자면 경고만 출력하고 폴백 없이 진행</text>
+  <text class="code cmt" x="814" y="644"># 답변 제목: AI (GOOGLE (실패 시 DEEPSEEK 폴백)) — 폴백이 실제로 답했는지는 알 수 없음</text>
+
+  <!-- ===== 범례 ===== -->
+  <text class="hdr" x="20" y="680">제공자는 실행 인자(--provider) &gt; .env의 LLM_PROVIDER &gt; 기본값(google) 순으로 정해지며, ④ 프롬프트와 ⑤ 체인 코드는 그대로이고 ② 모델만 교체됩니다.</text>
+  <text class="hdr" x="20" y="696">실행 예: python model_switcher.py --provider deepseek --fallback google</text>
+</svg>

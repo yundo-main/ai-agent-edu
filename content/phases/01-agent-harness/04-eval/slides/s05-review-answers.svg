@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect x="0" y="0" width="1280" height="720" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1280" height="8" fill="#1a7f4b"/>
+  <text x="80" y="72" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="34" font-weight="700" fill="#122033">정답</text>
+  <text x="80" y="108" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="18" fill="#516174">04 평가 단계 — 생각해보기 해설</text>
+
+  <rect x="90" y="160" width="1100" height="130" rx="8" fill="#ffffff" stroke="#c9d5e1"/>
+  <rect x="110" y="180" width="44" height="28" rx="4" fill="#1a7f4b"/>
+  <text x="120" y="200" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#ffffff">A7</text>
+  <text x="170" y="202" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="17" font-weight="700" fill="#122033">judge에 넘길 "응답"이 변수에만 있고 기록이 안 남는다</text>
+  <text x="170" y="240" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#516174">직접 호출은 문자열만 주니 상태·시간·로그가 없어 채점 근거를 만들 수 없다 — HarnessResult가 평가의 입력이다</text>
+
+  <rect x="90" y="310" width="1100" height="130" rx="8" fill="#ffffff" stroke="#c9d5e1"/>
+  <rect x="110" y="330" width="44" height="28" rx="4" fill="#1a7f4b"/>
+  <text x="120" y="350" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#ffffff">A8</text>
+  <text x="170" y="352" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="17" font-weight="700" fill="#122033">평가 자체도 실패·지연할 수 있으므로 기록이 필요하다</text>
+  <text x="170" y="390" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#516174">judge가 예외를 던지면 평가 전체가 깨진다 — 감싸면 jr.status=error로 계속 진행 가능</text>
+
+  <rect x="90" y="460" width="1100" height="130" rx="8" fill="#ffffff" stroke="#c9d5e1"/>
+  <rect x="110" y="480" width="60" height="28" rx="4" fill="#1a7f4b"/>
+  <text x="118" y="500" font-family="ui-monospace,Menlo,monospace" font-size="14" font-weight="700" fill="#ffffff">도전</text>
+  <text x="185" y="502" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="17" font-weight="700" fill="#122033">span.set_attribute("eval.score", score)를 추가하면 된다</text>
+  <text x="185" y="540" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#516174">03_otel의 attributes 패턴 그대로 — 점수로 "낮은 품질 실행"만 검색·집계 가능</text>
+
+  <text x="80" y="680" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" fill="#516174">Harness Engineering · 04 · 평가</text>
+  <text x="1200" y="680" text-anchor="end" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" font-weight="600" fill="#516174">05</text>
+</svg>

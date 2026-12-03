@@ -1,0 +1,76 @@
+{
+  "source": "agent-skills/03_apply",
+  "subtitle": "system 주입 · /code-review 실습",
+  "run": "cd 03_apply && python3 main.py",
+  "files": [
+    {
+      "name": "main.py",
+      "role": "main"
+    },
+    {
+      "name": "apply.py",
+      "role": "new"
+    },
+    {
+      "name": "deepseek_agent.py",
+      "role": "new"
+    },
+    {
+      "name": "samples/api_client.py",
+      "role": "new"
+    },
+    {
+      "name": "samples/eval_calc.py",
+      "role": "new"
+    },
+    {
+      "name": "samples/json_loader.py",
+      "role": "new"
+    },
+    {
+      "name": "disclosure.py",
+      "role": "vendored",
+      "from": "02_disclose"
+    },
+    {
+      "name": "skill_loader.py",
+      "role": "vendored",
+      "from": "01_spec"
+    },
+    {
+      "name": "skills/bad-example/SKILL.md",
+      "role": "vendored",
+      "from": "01_spec"
+    },
+    {
+      "name": "skills/code-review/SKILL.md",
+      "role": "vendored",
+      "from": "01_spec"
+    },
+    {
+      "name": "skills/infra-check/SKILL.md",
+      "role": "vendored",
+      "from": "01_spec"
+    },
+    {
+      "name": "skills/svg-diagram/SKILL.md",
+      "role": "vendored",
+      "from": "01_spec"
+    },
+    {
+      "name": "skills/code-review/checklists/review-checklist.md",
+      "role": "vendored",
+      "from": "01_spec"
+    },
+    {
+      "name": "skills/infra-check/checklists/infra-thresholds.md",
+      "role": "vendored",
+      "from": "01_spec"
+    },
+    {
+      "name": "skills/svg-diagram/rules/svg-format.md",
+      "role": "vendored",
+      "from": "01_spec"
+    }
+  ]
+}

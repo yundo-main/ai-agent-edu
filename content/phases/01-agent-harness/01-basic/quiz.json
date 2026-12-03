@@ -1,0 +1,86 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "agent를 harness 없이 직접 호출하면 무엇이 반환되나?",
+      "options": [
+        "HarnessResult 객체",
+        "응답 문자열만",
+        "status와 logs",
+        "elapsed_ms"
+      ],
+      "answer": 1,
+      "explain": "직접 호출은 문자열만 줍니다. 시간·상태·로그가 없습니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "HarnessResult 필드 중 사용자에게 보여 주는 것은?",
+      "options": [
+        "error",
+        "logs",
+        "output",
+        "elapsed_ms"
+      ],
+      "answer": 2,
+      "explain": "output만 사용자용이고 error·logs는 내부용입니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "logs 필드에 field(default_factory=list)를 쓰는 이유는?",
+      "options": [
+        "리스트를 더 빠르게 만들려고",
+        "인스턴스마다 새 리스트를 만들려고",
+        "logs를 읽기 전용으로 하려고",
+        "JSON 직렬화를 위해"
+      ],
+      "answer": 1,
+      "explain": "가변 기본값을 공유하지 않도록 인스턴스마다 새 리스트를 만듭니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "키 없이 실행했을 때 사용자에게 보이는 output은?",
+      "options": [
+        "RuntimeError 스택 트레이스",
+        "DEEPSEEK_API_KEY 환경변수가 설정되지 않았습니다",
+        "일시적인 오류가 발생했습니다.",
+        "빈 문자열"
+      ],
+      "answer": 2,
+      "explain": "원인은 내부 로그에만 남고 사용자에게는 정제된 문구만 보입니다."
+    },
+    {
+      "type": "reflect",
+      "label": "Q1",
+      "question": "harness가 없으면 실패 원인을 어떻게 추적할까?",
+      "hint": "입력 · 소요 시간 · 실행 시점 상태가 한곳에 남아 있는가?",
+      "answer": [
+        "예외 문자열만 남는다 — 입력 · 소요 시간 · 실행 시점 상태가 흩어져 원인 재현이 어렵다",
+        "→ HarnessResult가 한 객체에 묶어 남기는 이유"
+      ]
+    },
+    {
+      "type": "reflect",
+      "label": "Q2",
+      "question": "사용자에게 보여 줄 오류와 내부 로그는 왜 달라야 할까?",
+      "hint": "스택 트레이스와 내부 정보가 사용자에게 노출되면?",
+      "answer": [
+        "사용자: 정제된 문구만 (일시적인 오류가 발생했습니다)",
+        "내부: 원인 상세·스택 트레이스 — 노출되면 공격 힌트·정보 유출 위험"
+      ]
+    },
+    {
+      "type": "reflect",
+      "label": "도전",
+      "question": "status 말고 error_message 같은 필드를 추가한다면?",
+      "hint": "output과 error의 역할을 어떻게 나눌 것인가?",
+      "answer": [
+        "error 필드가 이미 내부용 상세 역할 — 추가한다면 구조화된 값(dict)으로",
+        "→ output(사용자용) / error(내부용) 경계는 그대로 유지"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "source": "agent-mcp/03_postgres",
+  "run": "python3 03_postgres/main.py",
+  "files": [
+    {
+      "name": "main.py",
+      "role": "main"
+    },
+    {
+      "name": "db.py",
+      "role": "new"
+    },
+    {
+      "name": "overrides.txt",
+      "role": "new"
+    },
+    {
+      "name": "setup.sql",
+      "role": "new"
+    },
+    {
+      "name": "deepseek_agent.py",
+      "role": "vendored",
+      "from": "01_basic"
+    },
+    {
+      "name": "mcp_client.py",
+      "role": "vendored",
+      "from": "01_basic"
+    }
+  ],
+  "subtitle": "SQL 조회와 안전 실험"
+}

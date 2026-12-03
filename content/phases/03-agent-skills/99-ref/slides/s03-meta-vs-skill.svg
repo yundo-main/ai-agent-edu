@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img">
+<defs>
+    <marker id="ah516174" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#516174"/></marker>
+    <marker id="ah1769aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1769aa"/></marker>
+    <marker id="ah1a7f4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a7f4b"/></marker>
+    <marker id="ahc0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="ahb86e00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b86e00"/></marker>
+    <marker id="ah8a96a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/></marker>
+</defs>
+  <rect width="1280" height="720" fill="#f8fafc"/>
+  <rect width="1280" height="10" fill="#1769aa"/>
+  <text x="60" y="90" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="40" font-weight="700" fill="#122033" xml:space="preserve" style="white-space:pre">메타프롬프트 vs 스킬</text>
+  <text x="60" y="134" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="22" fill="#516174" xml:space="preserve" style="white-space:pre">'프롬프트의 설계도'와 '에이전트 실행 모듈'</text>
+  <rect x="60" y="175" width="560" height="290" rx="12" fill="#ffffff" stroke="#8a96a3" stroke-width="1.5"/>
+  <text x="340" y="212" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="22" font-weight="700" fill="#8a96a3" text-anchor="middle" xml:space="preserve" style="white-space:pre">메타프롬프트</text>
+  <text x="340" y="240" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" fill="#516174" text-anchor="middle" xml:space="preserve" style="white-space:pre">프롬프트를 만드는 프롬프트</text>
+  <rect x="90" y="255" width="500" height="100" rx="12" fill="#eef1f4" stroke="#8a96a3" stroke-width="1.5"/>
+  <text x="340" y="288" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" text-anchor="middle" fill="#122033" xml:space="preserve" style="white-space:pre">"너는 프롬프트 엔지니어다.</text>
+  <text x="340" y="312" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" text-anchor="middle" fill="#122033" xml:space="preserve" style="white-space:pre">요구사항 → 완벽한 System Prompt를</text>
+  <text x="340" y="336" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" text-anchor="middle" fill="#122033" xml:space="preserve" style="white-space:pre">생성하라"</text>
+  <text x="340" y="390" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#c0392b" text-anchor="middle" xml:space="preserve" style="white-space:pre">결과물 = 주입할 텍스트 프롬프트</text>
+  <text x="340" y="425" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" text-anchor="middle" fill="#516174" xml:space="preserve" style="white-space:pre">대상: LLM의 사고방식 · 페르소나·CoT·규칙</text>
+  <rect x="660" y="175" width="560" height="290" rx="12" fill="#e6f1fa" stroke="#1769aa" stroke-width="1.5"/>
+  <text x="940" y="212" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="22" font-weight="700" fill="#1769aa" text-anchor="middle" xml:space="preserve" style="white-space:pre">스킬</text>
+  <text x="940" y="240" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" fill="#516174" text-anchor="middle" xml:space="preserve" style="white-space:pre">에이전트가 호출하는 실행 모듈</text>
+  <rect x="690" y="255" width="500" height="145" rx="12" fill="#ffffff" stroke="#1769aa" stroke-width="1.5"/>
+  <text x="710" y="285" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="13" fill="#122033" xml:space="preserve" style="white-space:pre">name: refactor-and-test</text>
+  <text x="710" y="307" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="13" fill="#122033" xml:space="preserve" style="white-space:pre">description: 코드 개선 후 테스트까지 수행</text>
+  <text x="710" y="329" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="13" fill="#b86e00" xml:space="preserve" style="white-space:pre">tools: [bash, read, write]  # 플랫폼 확장</text>
+  <text x="710" y="355" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="13" font-weight="700" fill="#122033" xml:space="preserve" style="white-space:pre">## Steps</text>
+  <text x="710" y="377" font-family="ui-monospace, Menlo, 'SF Mono', monospace" font-size="13" fill="#122033" xml:space="preserve" style="white-space:pre">1. 파일 읽기 → 리팩터링 → pytest → 수정</text>
+  <text x="940" y="425" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" text-anchor="middle" fill="#516174" xml:space="preserve" style="white-space:pre">대상: 에이전트 시스템 · 툴 권한·입출력·절차</text>
+  <rect x="90" y="485" width="1100" height="140" rx="12" fill="#ffffff" stroke="#c9d5e1" stroke-width="1.5"/>
+  <text x="110" y="520" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#516174" xml:space="preserve" style="white-space:pre">실행 주체</text>
+  <text x="110" y="552" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#8a96a3" xml:space="preserve" style="white-space:pre">사용자가 LLM에 주입</text>
+  <text x="110" y="578" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#1769aa" xml:space="preserve" style="white-space:pre">에이전트가 스스로 선택·호출</text>
+  <text x="388" y="520" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#516174" xml:space="preserve" style="white-space:pre">결과물</text>
+  <text x="388" y="552" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#8a96a3" xml:space="preserve" style="white-space:pre">프롬프트 텍스트</text>
+  <text x="388" y="578" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#1769aa" xml:space="preserve" style="white-space:pre">파일 · 쉘 · API — 실제 작업 완료</text>
+  <line x1="373" y1="505" x2="373" y2="600" stroke="#c9d5e1" stroke-width="1"/>
+  <text x="666" y="520" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#516174" xml:space="preserve" style="white-space:pre">지시 대상</text>
+  <text x="666" y="552" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#8a96a3" xml:space="preserve" style="white-space:pre">모델의 사고 방식</text>
+  <text x="666" y="578" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#1769aa" xml:space="preserve" style="white-space:pre">터미널·파일시스템·API</text>
+  <line x1="651" y1="505" x2="651" y2="600" stroke="#c9d5e1" stroke-width="1"/>
+  <text x="944" y="520" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#516174" xml:space="preserve" style="white-space:pre">수명</text>
+  <text x="944" y="552" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#8a96a3" xml:space="preserve" style="white-space:pre">대화 내에서만</text>
+  <text x="944" y="578" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#1769aa" xml:space="preserve" style="white-space:pre">저장소의 탈착식 패키지</text>
+  <line x1="929" y1="505" x2="929" y2="600" stroke="#c9d5e1" stroke-width="1"/>
+  <text x="640" y="668" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="21" font-weight="700" fill="#1769aa" text-anchor="middle" xml:space="preserve" style="white-space:pre">메타프롬프트 = '프롬프트의 설계도' · 스킬 = '에이전트용 실행 함수'</text>
+  <text x="60" y="700" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="16" fill="#516174" xml:space="preserve" style="white-space:pre">Agent Skills · 99 · 참고</text>
+  <text x="1220" y="700" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="16" font-weight="600" fill="#516174" text-anchor="end" xml:space="preserve" style="white-space:pre">03</text>
+</svg>
+

@@ -1,0 +1,43 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "AI 앱 5개와 시스템 4개를 MCP 없이 연결하면 필요한 통합 수는?",
+      "options": [
+        "9개",
+        "20개",
+        "5개",
+        "4개"
+      ],
+      "answer": 1,
+      "explain": "앱마다 포맷이 달라 5 × 4 = 20개가 필요합니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "MCP에서 Client와 Server의 연결 관계는?",
+      "options": [
+        "클라이언트 하나가 모든 서버에 연결",
+        "서버마다 클라이언트 1:1",
+        "서버가 클라이언트를 띄움",
+        "Host 없이 직접 연결"
+      ],
+      "answer": 1,
+      "explain": "Host 안에서 서버마다 클라이언트가 하나씩 연결됩니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "MCP 메시지의 기반 형식은?",
+      "options": [
+        "GraphQL",
+        "gRPC",
+        "JSON-RPC 2.0",
+        "SOAP"
+      ],
+      "answer": 2,
+      "explain": "MCP는 JSON-RPC 2.0 기반입니다."
+    }
+  ]
+}

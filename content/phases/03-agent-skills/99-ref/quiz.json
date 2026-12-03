@@ -1,0 +1,30 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "메타프롬프트가 스킬로 넘어가는 경계는?",
+      "options": [
+        "글자 수",
+        "도구 실행의 유무",
+        "모델 종류",
+        "파일 형식"
+      ],
+      "answer": 1,
+      "explain": "출력 규칙에 실행이 붙으면 스킬의 부품이 됩니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "플랫폼에서 SKILL.md에 더 묶이는 두 가지는?",
+      "options": [
+        "로고와 버전",
+        "도구 권한과 Subagent",
+        "DB와 캐시",
+        "테스트와 문서"
+      ],
+      "answer": 1,
+      "explain": "규칙 + 권한 + 격리가 묶여 실행 단위가 됩니다."
+    }
+  ]
+}

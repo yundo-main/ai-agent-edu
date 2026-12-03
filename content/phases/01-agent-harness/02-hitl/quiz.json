@@ -1,0 +1,86 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "HITL 게이트가 필요한 작업의 공통점은?",
+      "options": [
+        "실행이 느리다",
+        "되돌리기 어렵다",
+        "토큰을 많이 쓴다",
+        "외부 API를 쓴다"
+      ],
+      "answer": 1,
+      "explain": "삭제·송금·외부 공유처럼 비가역적인 작업 앞에 둡니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "risk_check를 앱 코드에 두는 이유로 옳은 것은?",
+      "options": [
+        "모델보다 똑똑해서",
+        "같은 입력에 항상 같은 판정을 내려서",
+        "토큰을 아끼려고",
+        "사용자 경험이 좋아서"
+      ],
+      "answer": 1,
+      "explain": "결정론적 규칙은 테스트할 수 있고 프롬프트 인젝션에 속지 않습니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "사람이 거절하면 어떻게 되나?",
+      "options": [
+        "agent를 호출하되 결과를 숨긴다",
+        "agent를 호출하지 않고 status=denied",
+        "status=error",
+        "다시 묻는다"
+      ],
+      "answer": 1,
+      "explain": "거절 경로에서는 agent 함수가 아예 불리지 않습니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "운영 환경에서 HITL_AUTO=approve를 쓰면?",
+      "options": [
+        "더 안전해진다",
+        "게이트가 무의미해진다",
+        "속도만 느려진다",
+        "OTel이 꺼진다"
+      ],
+      "answer": 1,
+      "explain": "HITL_AUTO는 학습·테스트 전용입니다."
+    },
+    {
+      "type": "reflect",
+      "label": "Q3",
+      "question": "HITL에서 거절하면 agent를 호출하지 않는 이유는?",
+      "hint": "삭제·결제처럼 되돌릴 수 없는 작업을 떠올려 보자.",
+      "answer": [
+        "삭제·결제처럼 되돌릴 수 없는 작업을 막는 최종 방어선",
+        "→ 호출 자체가 부작용이라면 \"실행 안 함\"이 유일하게 안전한 결과"
+      ]
+    },
+    {
+      "type": "reflect",
+      "label": "Q4",
+      "question": "risk_check를 모델이 아니라 앱(harness)에 두는 이유는?",
+      "hint": "환각과 프롬프트 인젝션은 어떤 문제를 만들까?",
+      "answer": [
+        "모델은 환각·프롬프트 인젝션에 속는다 — \"삭제해도 돼\"라고 답할 수도",
+        "→ 키워드 비교는 항상 같은 결과를 내는 결정론적 검사라 한 겹 더 안전"
+      ]
+    },
+    {
+      "type": "reflect",
+      "label": "도전",
+      "question": "위험 키워드를 추가하고, 거절 메시지를 더 친절하게 고쳐 보자.",
+      "hint": "RISK_KEYWORDS 목록과 denied의 output을 바꾼다.",
+      "answer": [
+        "RISK_KEYWORDS에 \"내보내기\",\"export\" 추가 — 이미 코드에 반영됨",
+        "→ denied의 output 문구를 다듬으면 끝 (\"승인되지 않아 실행하지 않았습니다\")"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "source": "langchain-1.1/05_gui",
+  "run": "cd 05_gui && streamlit run gui_app.py",
+  "files": [
+    {
+      "name": "gui_app.py",
+      "role": "main"
+    },
+    {
+      "name": "app.py",
+      "role": "new"
+    }
+  ],
+  "subtitle": "Streamlit 챗봇 화면"
+}

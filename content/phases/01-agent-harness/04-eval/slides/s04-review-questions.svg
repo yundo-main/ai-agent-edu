@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect x="0" y="0" width="1280" height="720" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1280" height="8" fill="#1769aa"/>
+  <text x="80" y="72" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="34" font-weight="700" fill="#122033">생각해보기</text>
+  <text x="80" y="108" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="18" fill="#516174">04 평가 단계 — 답은 다음 슬라이드</text>
+
+  <rect x="90" y="160" width="1100" height="130" rx="8" fill="#ffffff" stroke="#c9d5e1"/>
+  <rect x="110" y="180" width="44" height="28" rx="4" fill="#1769aa"/>
+  <text x="120" y="200" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#ffffff">Q7</text>
+  <text x="170" y="202" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="18" font-weight="700" fill="#122033">기록 없이 agent만 호출했다면 이 평가가 불가능한 이유는?</text>
+  <text x="170" y="240" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#516174">judge에게 무엇을 넘겨줄 수 있었는지 생각해 보세요</text>
+
+  <rect x="90" y="310" width="1100" height="130" rx="8" fill="#ffffff" stroke="#c9d5e1"/>
+  <rect x="110" y="330" width="44" height="28" rx="4" fill="#1769aa"/>
+  <text x="120" y="350" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#ffffff">Q8</text>
+  <text x="170" y="352" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="18" font-weight="700" fill="#122033">judge 호출을 run_agent로 감싼 이유는?</text>
+  <text x="170" y="390" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#516174">judge가 실패하거나 느릴 때 무엇이 달라지나요?</text>
+
+  <rect x="90" y="460" width="1100" height="130" rx="8" fill="#ffffff" stroke="#c9d5e1"/>
+  <rect x="110" y="480" width="60" height="28" rx="4" fill="#1a7f4b"/>
+  <text x="118" y="500" font-family="ui-monospace,Menlo,monospace" font-size="14" font-weight="700" fill="#ffffff">도전</text>
+  <text x="185" y="502" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="18" font-weight="700" fill="#122033">judge 점수를 OTel span 속성으로 남기려면 어디를 고칠까?</text>
+  <text x="185" y="540" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#516174">03_otel의 attributes 패턴을 떠올려 보세요</text>
+
+  <text x="80" y="680" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" fill="#516174">Harness Engineering · 04 · 평가</text>
+  <text x="1200" y="680" text-anchor="end" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" font-weight="600" fill="#516174">04</text>
+</svg>

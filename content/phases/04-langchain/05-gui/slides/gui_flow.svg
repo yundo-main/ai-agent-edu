@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 950" width="1120" height="950" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .code { font-family: 'SF Mono', Menlo, Consolas, 'D2Coding', monospace; font-size: 11px; fill: #1e293b; white-space: pre; }
+      .hdr  { font-size: 11px; fill: #64748b; }
+      .str  { fill: #b45309; }
+      .cls  { fill: #0369a1; }
+      .cmt  { fill: #64748b; }
+      .kw   { fill: #be185d; }
+      .ttlL { font-size: 14px; font-weight: 600; fill: #1e293b; }
+      .subL { font-size: 11px; fill: #64748b; }
+      .lbl  { font-size: 12px; fill: #64748b; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1120" height="950" fill="#ffffff"/>
+
+  <!-- ===== 실행 명령 ===== -->
+  <rect x="40" y="18" width="330" height="34" rx="17" fill="#0f172a"/>
+  <text class="code" x="205" y="40" style="text-anchor:middle;fill:#e2e8f0;font-size:12px">$ streamlit run gui_app.py</text>
+  <text class="subL" x="386" y="40">(python gui_app.py 는 웹 화면이 뜨지 않음)</text>
+  <line x1="205" y1="52" x2="205" y2="78" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ===== 단계 노드 ===== -->
+  <g stroke-width="1.5">
+    <rect x="40" y="80"  width="980" height="54" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+    <rect x="40" y="160" width="980" height="54" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <rect x="40" y="240" width="980" height="54" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="40" y="320" width="980" height="54" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <rect x="40" y="400" width="980" height="54" rx="10" fill="#fce7f3" stroke="#db2777"/>
+    <rect x="40" y="480" width="980" height="54" rx="10" fill="#fef2f2" stroke="#ef4444"/>
+  </g>
+
+  <text class="ttlL" x="56" y="104">① .env 로드 (L34)</text>
+  <text class="subL" x="56" y="122">.env의 API 키를 환경변수로 읽어옴</text>
+  <text class="code" x="1004" y="112" style="text-anchor:end">load_dotenv()</text>
+
+  <text class="ttlL" x="56" y="184">② 화면 구성 (L38–44)</text>
+  <text class="subL" x="56" y="202">페이지 설정 · 제목 · 시스템 프롬프트 보기</text>
+  <text class="code" x="1004" y="192" style="text-anchor:end">st.set_page_config() · st.title() · st.expander()</text>
+
+  <text class="ttlL" x="56" y="264">③ 체인 준비 (L53–74)</text>
+  <text class="subL" x="56" y="282">@st.cache_resource로 한 번만 생성 · 키 없으면 st.error + st.stop (L70–72)</text>
+  <text class="code" x="1004" y="272" style="text-anchor:end">chain = get_llm_chain()</text>
+
+  <text class="ttlL" x="56" y="344">④ 대화 기록 (L79–86)</text>
+  <text class="subL" x="56" y="362">세션에 보관 · 재실행될 때마다 화면에 다시 그림</text>
+  <text class="code" x="1004" y="352" style="text-anchor:end">st.session_state.messages</text>
+
+  <text class="ttlL" x="56" y="424">⑤ 사용자 입력 (L89)</text>
+  <text class="subL" x="56" y="442">입력 전에는 None · 엔터를 누르면 문자열 반환</text>
+  <text class="code" x="1004" y="432" style="text-anchor:end">user_input := st.chat_input(<tspan class="str">"메시지를 입력하세요..."</tspan>)</text>
+
+  <text class="ttlL" x="56" y="504">⑥ 답변 생성 (L98–105)</text>
+  <text class="subL" x="56" y="522">이때 실제 API 요청 · 오류는 [오류 발생] 표시 · 결과를 기록</text>
+  <text class="code" x="1004" y="512" style="text-anchor:end">chain.invoke({<tspan class="str">"topic"</tspan>: user_input})</text>
+
+  <g stroke="#64748b" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="530" y1="134" x2="530" y2="158"/>
+    <line x1="530" y1="214" x2="530" y2="238"/>
+    <line x1="530" y1="294" x2="530" y2="318"/>
+    <line x1="530" y1="374" x2="530" y2="398"/>
+    <line x1="530" y1="454" x2="530" y2="478"/>
+  </g>
+
+  <!-- ===== 재실행 루프 ===== -->
+  <path d="M1020,507 H1070 V107 H1022" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text class="lbl" x="0" y="0" transform="translate(1094,307) rotate(-90)" style="fill:#7c3aed">입력·클릭 등 이벤트가 생길 때마다 스크립트 전체 재실행</text>
+
+  <!-- ===== get_llm_chain 상세 ===== -->
+  <text class="hdr" x="40" y="566" style="font-size:12px">③ 체인 준비 상세 — get_llm_chain() (L54–67), 캐시되어 재실행에서도 다시 만들지 않음</text>
+  <rect x="40" y="576" width="980" height="132" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="code" x="56" y="598">llm = <tspan class="cls">ChatGoogleGenerativeAI</tspan>(model=<tspan class="str">"gemini-2.5-flash"</tspan>, google_api_key=get_api_key(), temperature=<tspan class="str">0.7</tspan>)</text>
+  <text class="code" x="56" y="616">prompt = <tspan class="cls">ChatPromptTemplate</tspan>.from_messages([(<tspan class="str">"system"</tspan>, <tspan class="str">"당신은 무엇이든 상냥하게 답변해 주는 챗봇 도우미입니다."</tspan>),</text>
+  <text class="code" x="56" y="631">                                       (<tspan class="str">"user"</tspan>, <tspan class="str">"{topic}"</tspan>)])      <tspan class="cmt"># 화면 입력이 {topic} 자리로 들어감</tspan></text>
+  <text class="code" x="56" y="649">parser = <tspan class="cls">StrOutputParser</tspan>()</text>
+  <text class="code" x="56" y="667"><tspan class="kw">return</tspan> prompt <tspan class="kw">|</tspan> llm <tspan class="kw">|</tspan> parser                <tspan class="cmt"># LCEL 체인: 프롬프트 → 모델 → 파서</tspan></text>
+  <text class="code cmt" x="56" y="692"># get_api_key() (L46–50): GOOGLE_API_KEY 가 없으면 GEMINI_API_KEY 사용 · 이 체인은 이전 대화를 모델에 전달하지 않음</text>
+
+  <!-- ===== 실행 결과 ===== -->
+  <text class="hdr" x="40" y="740" style="font-size:12px">[실행 결과] Streamlit 테스트 도구(AppTest)로 질문을 입력해 확인 — Gemini 정상 응답</text>
+  <rect x="40" y="750" width="980" height="130" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="560" y="764" width="440" height="34" rx="12" fill="#e0f2fe" stroke="#0284c7"/>
+  <text class="subL" x="576" y="785" style="fill:#1e293b;font-size:12px">안녕? 한 문장으로 자기소개 해줘</text>
+  <text class="subL" x="1000" y="814" style="text-anchor:end;fill:#0284c7">user · ⑤ 입력 → L91 기록</text>
+  <rect x="60" y="822" width="620" height="44" rx="12" fill="#ffffff" stroke="#16a34a"/>
+  <text class="subL" x="76" y="840" style="fill:#1e293b;font-size:12px">안녕하세요! 저는 여러분의 궁금증을 상냥하고 친절하게 도와드리는</text>
+  <text class="subL" x="76" y="857" style="fill:#1e293b;font-size:12px">챗봇 도우미입니다.</text>
+  <text class="subL" x="1000" y="858" style="text-anchor:end;fill:#16a34a">assistant · ⑥ invoke 결과 → L103 표시, L105 기록</text>
+
+  <!-- ===== 범례 ===== -->
+  <text class="hdr" x="40" y="912">Streamlit은 이벤트마다 파일 전체를 처음부터 다시 실행하므로, 값을 유지하려면 session_state, 무거운 객체는 cache_resource를 사용합니다.</text>
+  <text class="hdr" x="40" y="928">답변 내용은 실행할 때마다 달라질 수 있습니다.</text>
+</svg>

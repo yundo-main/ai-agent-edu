@@ -1,0 +1,69 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "'JSON으로 답해' 지시만으로 부족한 이유는?",
+      "options": [
+        "모델이 JSON을 모른다",
+        "설명문·키 누락·허용값 이탈·타입 오류가 생길 수 있다",
+        "JSON이 느리다",
+        "보안상 금지"
+      ],
+      "answer": 1,
+      "explain": "검증이 없으면 잘못된 형식이 그대로 통과합니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "risk_level에 Literal['low','medium','high']를 쓰는 효과는?",
+      "options": [
+        "자동 번역",
+        "허용값 밖 값을 거부",
+        "기본값 설정",
+        "정렬"
+      ],
+      "answer": 1,
+      "explain": "critical 같은 값은 검증에서 거부됩니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "max_retries=2일 때 최대 모델 호출 횟수는?",
+      "options": [
+        "2번",
+        "3번",
+        "무제한",
+        "1번"
+      ],
+      "answer": 1,
+      "explain": "최초 1회 + 재시도 2회 = 최대 3번입니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "스키마 검증이 막지 못하는 것은?",
+      "options": [
+        "스키마에 없는 필드",
+        "허용값 밖 값",
+        "형식은 맞지만 내용이 조작된 값",
+        "타입 오류"
+      ],
+      "answer": 2,
+      "explain": "형식만 보장하므로 사실 여부는 업무 규칙이나 사람이 확인합니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "Tool 입력 스키마 설계 원칙은?",
+      "options": [
+        "최대한 자유롭게",
+        "모델이 요청할 수 있는 범위를 좁게",
+        "출력과 동일하게",
+        "내부 로그 포함"
+      ],
+      "answer": 1,
+      "explain": "최소 권한 — 범위 밖 요청은 실행 전에 거부합니다."
+    }
+  ]
+}

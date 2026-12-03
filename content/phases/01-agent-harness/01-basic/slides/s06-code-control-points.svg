@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .panel { fill: #ffffff; stroke: #c9d5e1; stroke-width: 1; }
+      .topbar { fill: #1769aa; }
+      .title { fill: #122033; font-size: 34px; font-weight: 700; font-family: -apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif; }
+      .sub { fill: #516174; font-size: 18px; font-weight: 400; font-family: -apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif; }
+      .foot { fill: #516174; font-size: 14px; font-family: -apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif; }
+      .code { fill: #122033; font-size: 15px; font-family: ui-monospace,Menlo,'SF Mono',monospace; }
+      .cmt { fill: #516174; font-size: 15px; font-family: ui-monospace,Menlo,'SF Mono',monospace; }
+      .hl { fill: #e8f1fa; }
+      .tag { fill: #ffffff; font-size: 12px; font-weight: 700; font-family: ui-monospace,Menlo,'SF Mono',monospace; }
+      .tagbg { fill: #1769aa; }
+      .ctl { fill: #122033; font-size: 17px; font-weight: 700; font-family: -apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif; }
+      .ctld { fill: #516174; font-size: 15px; font-family: -apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif; }
+      .ln { fill: #c9d5e1; font-size: 13px; font-family: ui-monospace,Menlo,'SF Mono',monospace; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1280" height="720"/>
+  <rect class="topbar" x="0" y="0" width="1280" height="8"/>
+  <text class="title" x="80" y="72">harness가 제어하는 지점 — 소스코드로 보기</text>
+  <text class="sub" x="80" y="108">run_agent() 안에서 agent를 "감싸서" 추가되는 통제가 정확히 어느 줄인지</text>
+
+  <!-- 코드 패널: 실제 run_agent 소스 (01_basic/agent_harness.py) -->
+  <rect class="panel" x="60" y="140" width="700" height="470" rx="8"/>
+  <text class="ln" x="80" y="168">01_basic/agent_harness.py — run_agent()</text>
+
+  <!-- 제어 행 하이라이트 -->
+  <rect class="hl" x="64" y="188" width="692" height="26"/>
+  <rect class="hl" x="64" y="246" width="692" height="82"/>
+  <rect class="hl" x="64" y="336" width="692" height="26"/>
+  <rect class="hl" x="64" y="368" width="692" height="56"/>
+  <rect class="hl" x="64" y="430" width="692" height="26"/>
+
+  <!-- 코드 줄 (제어되는 줄에 C1~C5 태그) -->
+  <text class="code" x="80" y="206"><tspan class="tagbg" x="80" y="206"></tspan><tspan fill="#1769aa" font-weight="700">C1</tspan><tspan dx="10">start = time.perf_counter()          # 시간 측정</tspan></text>
+  <text class="code" x="80" y="232">logs = [f"실행 시작: input=…"]</text>
+
+  <text class="code" x="80" y="262"><tspan fill="#1769aa" font-weight="700">C2</tspan><tspan dx="10">try:</tspan></text>
+  <text class="code" x="100" y="290">output = agent(input_text)      # 실제 agent 실행</text>
+  <text class="code" x="80" y="318">except Exception as e:           # 예외 흡수</text>
+
+  <text class="code" x="80" y="354"><tspan fill="#1769aa" font-weight="700">C3</tspan><tspan dx="10">output = "일시적인 오류가 발생했습니다."</tspan></text>
+  <text class="cmt" x="100" y="380"># error = f"{type(e).__name__}: {e}"   ← 내부용만</text>
+
+  <text class="code" x="80" y="408"><tspan fill="#1769aa" font-weight="700">C4</tspan><tspan dx="10">logs.append(f"agent 호출 실패: …")</tspan></text>
+
+  <text class="code" x="80" y="446"><tspan fill="#1769aa" font-weight="700">C5</tspan><tspan dx="10">return HarnessResult(status, elapsed_ms,</tspan></text>
+  <text class="code" x="100" y="474">output, error, logs)</text>
+  <text class="cmt" x="80" y="506"># agent가 하는 일(input→output)은 그대로</text>
+  <text class="cmt" x="80" y="532"># harness가 더하는 건 "주변의 통제"뿐</text>
+
+  <!-- 오른쪽: 제어 지점 설명 -->
+  <rect class="panel" x="790" y="140" width="430" height="470" rx="8"/>
+
+  <rect class="tagbg" x="810" y="168" width="34" height="22" rx="4"/>
+  <text class="tag" x="817" y="184">C1</text>
+  <text class="ctl" x="856" y="186">시간 측정</text>
+  <text class="ctld" x="856" y="210">perf_counter로 실행 시간을 기록</text>
+
+  <rect class="tagbg" x="810" y="242" width="34" height="22" rx="4"/>
+  <text class="tag" x="817" y="258">C2</text>
+  <text class="ctl" x="856" y="260">실행 감싸기 + 예외 흡수</text>
+  <text class="ctld" x="856" y="284">try/except로 어떤 예외도 통과시키지 않음</text>
+
+  <rect class="tagbg" x="810" y="316" width="34" height="22" rx="4"/>
+  <text class="tag" x="817" y="332">C3</text>
+  <text class="ctl" x="856" y="334">문구 정제 (사용자용)</text>
+  <text class="ctld" x="856" y="358">내부 오류 원문을 사용자에게 노출하지 않음</text>
+
+  <rect class="tagbg" x="810" y="390" width="34" height="22" rx="4"/>
+  <text class="tag" x="817" y="406">C4</text>
+  <text class="ctl" x="856" y="408">로그 기록</text>
+  <text class="ctld" x="856" y="432">시작·성공·실패·종료를 내부 로그에 남김</text>
+
+  <rect class="tagbg" x="810" y="464" width="34" height="22" rx="4"/>
+  <text class="tag" x="817" y="480">C5</text>
+  <text class="ctl" x="856" y="482">결과 구조화</text>
+  <text class="ctld" x="856" y="506">모든 정보를 HarnessResult 한 객체로 반환</text>
+
+  <text class="ctld" x="810" y="556">agent 코드는 한 줄도 안 고친다 —</text>
+  <text class="ctld" x="810" y="580">통제는 전부 바깥 껍데기에 있다</text>
+
+  <text class="foot" x="80" y="680">Harness Engineering · 01 · 기본 harness</text>
+  <text class="foot" x="1200" y="680" text-anchor="end" font-weight="600">06</text>
+</svg>

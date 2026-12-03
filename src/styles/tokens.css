@@ -1,0 +1,28 @@
+/* 디자인 토큰: 캔버스 디자인(벤토 + 모눈 보드)과 동일한 값 */
+:root {
+  --ink: #18181b;
+  --ink-2: #52525b;
+  --muted: #63636b;
+  --faint: #8a8a92;
+  --line: #e4e2dc;
+  --grid-line: #e4e2dc;
+  --bg: #efeeea;
+  --board: #f8f7f4;
+  --card: #ffffff;
+  --dark: #18181b;
+  --dark-line: #2e2e33;
+  --dark-muted: #a1a1aa;
+  --accent: #4f46e5;
+
+  --r-board: 32px;
+  --r-card: 20px;
+  --r-ctl: 12px;
+  --r-sm: 10px;
+
+  --gap: 16px;
+  --grid: 16px;
+  --pad-board: 32px;
+
+  --font-sans: "Inter Tight", "Noto Sans KR", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

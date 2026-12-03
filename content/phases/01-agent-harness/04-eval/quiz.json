@@ -1,0 +1,83 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "평가 단계의 입력이 되는 것은?",
+      "options": [
+        "모델 가중치",
+        "HarnessResult 기록",
+        "슬라이드",
+        "requirements.txt"
+      ],
+      "answer": 1,
+      "explain": "01~03이 남긴 구조화된 기록을 평가가 소비합니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "judge를 구현하는 방법은?",
+      "options": [
+        "새 평가 라이브러리를 설치",
+        "같은 (str)->str agent에 채점 프롬프트를 넘긴다",
+        "사람이 직접 채점",
+        "정규식만 쓴다"
+      ],
+      "answer": 1,
+      "explain": "judge도 agent입니다. 역할만 다릅니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "JUDGE_PROMPT가 '숫자 하나만'을 요구하는 이유는?",
+      "options": [
+        "토큰 절약",
+        "파싱을 안정적으로 하려고",
+        "모델이 숫자를 좋아해서",
+        "보안"
+      ],
+      "answer": 1,
+      "explain": "출력 형식을 먼저 좁혀야 결정론적으로 파싱할 수 있습니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "평균 점수 계산에서 denied 건은?",
+      "options": [
+        "0점 처리",
+        "제외",
+        "5점 처리",
+        "오류로 중단"
+      ],
+      "answer": 1,
+      "explain": "denied는 agent를 호출하지 않았으므로 채점에서 제외합니다."
+    },
+    {
+      "type": "reflect",
+      "label": "Q7",
+      "question": "기록 없이 agent만 호출했다면 이 평가가 불가능한 이유는?",
+      "answer": [
+        "judge에 넘길 \"응답\"이 변수에만 있고 기록이 안 남는다",
+        "직접 호출은 문자열만 주니 상태·시간·로그가 없어 채점 근거를 만들 수 없다 — HarnessResult가 평가의 입력이다"
+      ]
+    },
+    {
+      "type": "reflect",
+      "label": "Q8",
+      "question": "judge 호출을 run_agent로 감싼 이유는?",
+      "answer": [
+        "평가 자체도 실패·지연할 수 있으므로 기록이 필요하다",
+        "judge가 예외를 던지면 평가 전체가 깨진다 — 감싸면 jr.status=error로 계속 진행 가능"
+      ]
+    },
+    {
+      "type": "reflect",
+      "label": "도전",
+      "question": "judge 점수를 OTel span 속성으로 남기려면 어디를 고칠까?",
+      "answer": [
+        "span.set_attribute(\"eval.score\", score)를 추가하면 된다",
+        "03_otel의 attributes 패턴 그대로 — 점수로 \"낮은 품질 실행\"만 검색·집계 가능"
+      ]
+    }
+  ]
+}

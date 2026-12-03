@@ -1,0 +1,19 @@
+{
+  "source": "agent-harness/01_basic",
+  "subtitle": "실행 기록기",
+  "run": "cd 01_basic && python3 main.py",
+  "files": [
+    {
+      "name": "main.py",
+      "role": "main"
+    },
+    {
+      "name": "agent_harness.py",
+      "role": "new"
+    },
+    {
+      "name": "deepseek_agent.py",
+      "role": "new"
+    }
+  ]
+}

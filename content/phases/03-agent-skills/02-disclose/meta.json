@@ -1,0 +1,55 @@
+{
+  "source": "agent-skills/02_disclose",
+  "subtitle": "L1 메타 → L2 본문 → L3 리소스",
+  "run": "cd 02_disclose && python3 main.py",
+  "files": [
+    {
+      "name": "main.py",
+      "role": "main"
+    },
+    {
+      "name": "disclosure.py",
+      "role": "new"
+    },
+    {
+      "name": "skill_loader.py",
+      "role": "vendored",
+      "from": "01_spec"
+    },
+    {
+      "name": "skills/bad-example/SKILL.md",
+      "role": "vendored",
+      "from": "01_spec"
+    },
+    {
+      "name": "skills/code-review/SKILL.md",
+      "role": "vendored",
+      "from": "01_spec"
+    },
+    {
+      "name": "skills/infra-check/SKILL.md",
+      "role": "vendored",
+      "from": "01_spec"
+    },
+    {
+      "name": "skills/svg-diagram/SKILL.md",
+      "role": "vendored",
+      "from": "01_spec"
+    },
+    {
+      "name": "skills/code-review/checklists/review-checklist.md",
+      "role": "vendored",
+      "from": "01_spec"
+    },
+    {
+      "name": "skills/infra-check/checklists/infra-thresholds.md",
+      "role": "vendored",
+      "from": "01_spec"
+    },
+    {
+      "name": "skills/svg-diagram/rules/svg-format.md",
+      "role": "vendored",
+      "from": "01_spec"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "source": "agent-mcp/01_basic",
+  "run": "python3 01_basic/main.py",
+  "files": [
+    {
+      "name": "main.py",
+      "role": "main"
+    },
+    {
+      "name": "deepseek_agent.py",
+      "role": "new"
+    },
+    {
+      "name": "mcp_client.py",
+      "role": "new"
+    },
+    {
+      "name": "server.py",
+      "role": "new"
+    }
+  ],
+  "subtitle": "3대 기둥과 최소 서버"
+}

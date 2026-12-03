@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img">
+<rect width="1280" height="720" fill="#f8fafc"/>
+<rect width="1280" height="10" fill="#1769aa"/>
+<text x="60" y="90" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="40" font-weight="700" fill="#122033" text-anchor="start" xml:space="preserve" style="white-space:pre">용어집 — 핵심 개념 한 장 요약</text><text x="60" y="134" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="22" font-weight="400" fill="#516174" text-anchor="start" xml:space="preserve" style="white-space:pre">이 모듈에서 쓰는 용어 6가지</text>
+<rect x="60" y="180" width="580" height="140" rx="14" fill="#ffffff" stroke="#c9d5e1" stroke-width="2"/>
+<text x="90" y="230" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="26" font-weight="700" fill="#1769aa" text-anchor="start" xml:space="preserve" style="white-space:pre">harness</text>
+<text x="90" y="272" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17" font-weight="400" fill="#122033" text-anchor="start" xml:space="preserve" style="white-space:pre">에이전트 실행을 감싸는 통제·관측 껍데기</text>
+<text x="90" y="297" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17" font-weight="400" fill="#516174" text-anchor="start" xml:space="preserve" style="white-space:pre">엔진이 아니라 대시보드·블랙박스</text>
+<rect x="660" y="180" width="560" height="140" rx="14" fill="#ffffff" stroke="#c9d5e1" stroke-width="2"/>
+<text x="690" y="230" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="26" font-weight="700" fill="#1769aa" text-anchor="start" xml:space="preserve" style="white-space:pre">HarnessResult</text>
+<text x="690" y="272" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17" font-weight="400" fill="#122033" text-anchor="start" xml:space="preserve" style="white-space:pre">실행 결과 dataclass</text>
+<text x="690" y="297" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17" font-weight="400" fill="#516174" text-anchor="start" xml:space="preserve" style="white-space:pre">status · elapsed_ms · output · error · logs</text>
+<rect x="60" y="340" width="580" height="140" rx="14" fill="#ffffff" stroke="#c9d5e1" stroke-width="2"/>
+<text x="90" y="390" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="26" font-weight="700" fill="#1769aa" text-anchor="start" xml:space="preserve" style="white-space:pre">HITL</text>
+<text x="90" y="432" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17" font-weight="400" fill="#122033" text-anchor="start" xml:space="preserve" style="white-space:pre">Human-In-The-Loop</text>
+<text x="90" y="457" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17" font-weight="400" fill="#516174" text-anchor="start" xml:space="preserve" style="white-space:pre">고위험 작업 전 사람 승인을 거치는 게이트</text>
+<rect x="660" y="340" width="560" height="140" rx="14" fill="#ffffff" stroke="#c9d5e1" stroke-width="2"/>
+<text x="690" y="390" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="26" font-weight="700" fill="#1769aa" text-anchor="start" xml:space="preserve" style="white-space:pre">risk_check</text>
+<text x="690" y="432" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17" font-weight="400" fill="#122033" text-anchor="start" xml:space="preserve" style="white-space:pre">위험 키워드를 찾는 결정론적 검사</text>
+<text x="690" y="457" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17" font-weight="400" fill="#516174" text-anchor="start" xml:space="preserve" style="white-space:pre">모델이 아니라 앱 코드에 둔다</text>
+<rect x="60" y="500" width="580" height="140" rx="14" fill="#ffffff" stroke="#c9d5e1" stroke-width="2"/>
+<text x="90" y="550" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="26" font-weight="700" fill="#1769aa" text-anchor="start" xml:space="preserve" style="white-space:pre">OTel span</text>
+<text x="90" y="592" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17" font-weight="400" fill="#122033" text-anchor="start" xml:space="preserve" style="white-space:pre">시작·종료 시각과 attributes를 가진 관측 단위</text>
+<text x="90" y="617" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17" font-weight="400" fill="#516174" text-anchor="start" xml:space="preserve" style="white-space:pre">trace로 서로 연결된다</text>
+<rect x="660" y="500" width="560" height="140" rx="14" fill="#ffffff" stroke="#c9d5e1" stroke-width="2"/>
+<text x="690" y="550" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="26" font-weight="700" fill="#1769aa" text-anchor="start" xml:space="preserve" style="white-space:pre">exporter</text>
+<text x="690" y="592" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17" font-weight="400" fill="#122033" text-anchor="start" xml:space="preserve" style="white-space:pre">span을 콘솔·수집 서버로 내보내는 부품</text>
+<text x="690" y="617" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17" font-weight="400" fill="#516174" text-anchor="start" xml:space="preserve" style="white-space:pre">실습: OneLineSpanExporter(한 줄 요약)</text>
+<text x="60" y="700" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="16" font-weight="400" fill="#516174" text-anchor="start" xml:space="preserve" style="white-space:pre">Harness Engineering · 99 · 참고자료</text><text x="1220" y="700" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="16" font-weight="600" fill="#516174" text-anchor="end" xml:space="preserve" style="white-space:pre">02</text>
+</svg>

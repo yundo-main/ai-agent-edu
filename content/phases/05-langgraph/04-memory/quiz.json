@@ -1,0 +1,43 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "Annotated[list, add_messages]의 역할은?",
+      "options": [
+        "메시지 덮어쓰기",
+        "새 메시지를 기존 이력에 누적",
+        "메시지 삭제",
+        "정렬"
+      ],
+      "answer": 1,
+      "explain": "Reducer가 반환된 메시지를 리스트 뒤에 이어 붙입니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "user_b_session에서 A의 이름을 모르는 이유는?",
+      "options": [
+        "모델 오류",
+        "thread_id가 달라 상태가 격리되어서",
+        "캐시 만료",
+        "add_messages 누락"
+      ],
+      "answer": 1,
+      "explain": "스레드마다 대화 상태가 따로 저장됩니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "대화 기억을 위해 compile에 넘기는 것은?",
+      "options": [
+        "interrupt_before",
+        "checkpointer=memory",
+        "tools",
+        "system_prompt"
+      ],
+      "answer": 1,
+      "explain": "체크포인터가 실행 사이에 State를 보관합니다."
+    }
+  ]
+}

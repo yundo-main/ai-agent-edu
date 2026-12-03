@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1620 350" width="1620" height="350" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .code { font-family: 'SF Mono', Menlo, Consolas, 'D2Coding', monospace; font-size: 11px; fill: #1e293b; white-space: pre; }
+      .hdr  { font-size: 11px; fill: #64748b; }
+      .str  { fill: #b45309; }
+      .cls  { fill: #0369a1; }
+      .cmt  { fill: #64748b; }
+      .kw   { fill: #be185d; }
+      .node { font-size: 15px; font-weight: 600; fill: #1e293b; text-anchor: middle; }
+      .lbl  { font-size: 12px; fill: #64748b; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1620" height="350" fill="#ffffff"/>
+
+  <!-- ===== 노드 ===== -->
+  <rect x="60"   y="30" width="220" height="50" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text class="node" x="170"  y="60">① 사용자 질문</text>
+  <rect x="380"  y="30" width="220" height="50" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text class="node" x="490"  y="60">② ChatPromptTemplate</text>
+  <rect x="700"  y="30" width="220" height="50" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text class="node" x="810"  y="60">③ FakeListChatModel</text>
+  <rect x="1020" y="30" width="220" height="50" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text class="node" x="1130" y="60">④ StrOutputParser</text>
+  <rect x="1340" y="30" width="220" height="50" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+  <text class="node" x="1450" y="60">⑤ 최종 답변 출력</text>
+
+  <!-- ===== 노드 간 화살표 ===== -->
+  <g stroke="#64748b" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="280"  y1="55" x2="378"  y2="55"/>
+    <line x1="600"  y1="55" x2="698"  y2="55"/>
+    <line x1="920"  y1="55" x2="1018" y2="55"/>
+    <line x1="1240" y1="55" x2="1338" y2="55"/>
+  </g>
+  <text class="lbl" x="330"  y="45">invoke</text>
+  <text class="lbl" x="650"  y="45">|</text>
+  <text class="lbl" x="970"  y="45">|</text>
+  <text class="lbl" x="1290" y="45">print</text>
+
+  <!-- ===== 노드 → 코드 카드 점선 ===== -->
+  <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4">
+    <line x1="170"  y1="80" x2="170"  y2="120"/>
+    <line x1="490"  y1="80" x2="490"  y2="120"/>
+    <line x1="810"  y1="80" x2="810"  y2="120"/>
+    <line x1="1130" y1="80" x2="1130" y2="120"/>
+    <line x1="1450" y1="80" x2="1450" y2="120"/>
+  </g>
+
+  <!-- ===== 코드 카드 1: 사용자 질문 ===== -->
+  <rect x="20" y="120" width="300" height="140" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="hdr" x="34" y="139">L41, L45 · 5단계 입력</text>
+  <line x1="34" y1="148" x2="306" y2="148" stroke="#e2e8f0"/>
+  <text class="code" x="34" y="170">query = <tspan class="str">"안녕? 너는 누구야?"</tspan></text>
+  <text class="code" x="34" y="206">response = chain.invoke(</text>
+  <text class="code" x="34" y="224">    {<tspan class="str">"user_input"</tspan>: query})</text>
+
+  <!-- ===== 코드 카드 2: 프롬프트 ===== -->
+  <rect x="340" y="120" width="300" height="140" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="hdr" x="354" y="139">L25–28 · 2단계 프롬프트 템플릿</text>
+  <line x1="354" y1="148" x2="626" y2="148" stroke="#e2e8f0"/>
+  <text class="code" x="354" y="170">prompt = <tspan class="cls">ChatPromptTemplate</tspan></text>
+  <text class="code" x="354" y="188">    .from_messages([</text>
+  <text class="code" x="354" y="206">  (<tspan class="str">"system"</tspan>, <tspan class="str">"당신은 … 조우입니다."</tspan>),</text>
+  <text class="code" x="354" y="224">  (<tspan class="str">"user"</tspan>, <tspan class="str">"{user_input}"</tspan>)</text>
+  <text class="code" x="354" y="242">])</text>
+
+  <!-- ===== 코드 카드 3: 모델 ===== -->
+  <rect x="660" y="120" width="300" height="140" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="hdr" x="674" y="139">L16–20 · 1단계 Fake LLM</text>
+  <line x1="674" y1="148" x2="946" y2="148" stroke="#e2e8f0"/>
+  <text class="code" x="674" y="170">model = <tspan class="cls">FakeListChatModel</tspan>(</text>
+  <text class="code" x="674" y="188">    responses=[</text>
+  <text class="code" x="674" y="206">        <tspan class="str">"안녕하세요! … 성공했습니다!"</tspan></text>
+  <text class="code" x="674" y="224">    ]</text>
+  <text class="code" x="674" y="242">)</text>
+
+  <!-- ===== 코드 카드 4: 파서 ===== -->
+  <rect x="980" y="120" width="300" height="140" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="hdr" x="994" y="139">L32 · 3단계 출력 파서</text>
+  <line x1="994" y1="148" x2="1266" y2="148" stroke="#e2e8f0"/>
+  <text class="code" x="994" y="170">parser = <tspan class="cls">StrOutputParser</tspan>()</text>
+  <text class="code cmt" x="994" y="206"># AIMessage → 순수 문자열(content)</text>
+
+  <!-- ===== 코드 카드 5: 출력 ===== -->
+  <rect x="1300" y="120" width="300" height="140" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="hdr" x="1314" y="139">L46–47 · 5단계 결과 출력</text>
+  <line x1="1314" y1="148" x2="1586" y2="148" stroke="#e2e8f0"/>
+  <text class="code" x="1314" y="170"><tspan class="kw">print</tspan>(<tspan class="str">"\n=== AI 답변 ==="</tspan>)</text>
+  <text class="code" x="1314" y="188"><tspan class="kw">print</tspan>(response)</text>
+
+  <!-- ===== 체인 조립 브래킷 (프롬프트~파서) ===== -->
+  <path d="M490,266 L490,280 L1130,280 L1130,266" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+  <line x1="810" y1="280" x2="810" y2="290" stroke="#7c3aed" stroke-width="1.5"/>
+  <rect x="580" y="290" width="460" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="hdr" x="594" y="306">L37 · 4단계 LCEL 체인 조립</text>
+  <text class="code" x="594" y="322">chain = prompt <tspan class="kw">|</tspan> model <tspan class="kw">|</tspan> parser</text>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "source": "langgraph-1.1/05_agentic_rag",
+  "run": "python 05_agentic_rag/agentic_rag.py",
+  "files": [
+    {
+      "name": "agentic_rag.py",
+      "role": "main"
+    }
+  ],
+  "subtitle": "라우팅 · 문서 판정 · 재검색 · fallback"
+}

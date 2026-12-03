@@ -1,0 +1,87 @@
+{
+  "source": "langgraph-1.1/06_visual_dashboard",
+  "files": [
+    {
+      "name": "backend/dashboard_main.py",
+      "role": "main"
+    },
+    {
+      "name": "backend/test_request.py",
+      "role": "new"
+    },
+    {
+      "name": "backend/test_ws.py",
+      "role": "new"
+    },
+    {
+      "name": "frontend/index.html",
+      "role": "new"
+    },
+    {
+      "name": "frontend/package.json",
+      "role": "new"
+    },
+    {
+      "name": "frontend/postcss.config.js",
+      "role": "new"
+    },
+    {
+      "name": "frontend/tailwind.config.js",
+      "role": "new"
+    },
+    {
+      "name": "frontend/vite.config.js",
+      "role": "new"
+    },
+    {
+      "name": "frontend/src/App.css",
+      "role": "new"
+    },
+    {
+      "name": "frontend/src/App.jsx",
+      "role": "new"
+    },
+    {
+      "name": "frontend/src/dark-theme.css",
+      "role": "new"
+    },
+    {
+      "name": "frontend/src/flow-handles.css",
+      "role": "new"
+    },
+    {
+      "name": "frontend/src/index.css",
+      "role": "new"
+    },
+    {
+      "name": "frontend/src/light-theme.css",
+      "role": "new"
+    },
+    {
+      "name": "frontend/src/main.jsx",
+      "role": "new"
+    },
+    {
+      "name": "frontend/src/scenarios.js",
+      "role": "new"
+    },
+    {
+      "name": "frontend/src/components/FlowEditor.jsx",
+      "role": "new"
+    },
+    {
+      "name": "frontend/src/components/ManualModal.jsx",
+      "role": "new"
+    },
+    {
+      "name": "frontend/src/components/MeetingChat.jsx",
+      "role": "new"
+    },
+    {
+      "name": "frontend/src/utils/localFlowRunner.js",
+      "role": "new"
+    }
+  ],
+  "subtitle": "React + FastAPI 멀티 에이전트",
+  "run": "cd 06_visual_dashboard/backend && python dashboard_main.py"
+}

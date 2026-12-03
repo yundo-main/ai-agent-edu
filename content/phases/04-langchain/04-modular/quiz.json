@@ -1,0 +1,43 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "stage": "pre",
+      "question": "프롬프트 문구만 바꾸려면 어느 파일을 고치나?",
+      "options": [
+        "modular_main.py",
+        "modular_llm.py",
+        "modular_prompt.py",
+        "modular_parser.py"
+      ],
+      "answer": 2,
+      "explain": "부품이 파일별로 나뉘어 있어 해당 파일만 고칩니다."
+    },
+    {
+      "type": "choice",
+      "stage": "check",
+      "question": "simple_prompt.format(...)을 호출하면?",
+      "options": [
+        "API 요청 발생",
+        "API 요청 없이 프롬프트 미리보기",
+        "모델 교체",
+        "오류"
+      ],
+      "answer": 1,
+      "explain": "실제 요청 전에 전송될 프롬프트를 확인하는 디버깅 단계입니다."
+    },
+    {
+      "type": "choice",
+      "stage": "post",
+      "question": "modular_main.py를 다른 폴더에서 실행하면?",
+      "options": [
+        "정상 실행",
+        "같은 폴더 모듈 import에 실패할 수 있다",
+        "자동으로 폴더 이동",
+        "키가 사라진다"
+      ],
+      "answer": 1,
+      "explain": "같은 폴더의 모듈을 import하므로 그 폴더에서 실행합니다."
+    }
+  ]
+}

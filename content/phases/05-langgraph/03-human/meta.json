@@ -1,0 +1,11 @@
+{
+  "source": "langgraph-1.1/03_human",
+  "run": "python 03_human/human.py",
+  "files": [
+    {
+      "name": "human.py",
+      "role": "main"
+    }
+  ],
+  "subtitle": "중단 · 승인 · 재개"
+}
