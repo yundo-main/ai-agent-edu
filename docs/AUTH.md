@@ -41,6 +41,7 @@
    - Email: 기본 켜짐 (매직링크)
    - GitHub: GitHub → Settings → Developer settings → OAuth Apps에서 앱을 만들고
      Authorization callback URL에 `https://xxxx.supabase.co/auth/v1/callback`을 넣은 뒤, Client ID/Secret을 Supabase에 입력
+   - Google: Google Cloud Console에서 OAuth 클라이언트(웹)를 만들고 승인된 리디렉션 URI에 같은 `…/auth/v1/callback`을 넣는다. 자세한 순서는 `docs/DEPLOY.md`
 6. `npm run dev`를 다시 시작한다 (`NEXT_PUBLIC_` 값은 빌드할 때 들어간다).
 
 ## 파일
@@ -52,7 +53,7 @@
 | `src/lib/progress/remote.ts` | Supabase `lesson_progress` 저장 |
 | `src/components/ProgressProvider.tsx` | 전역 상태, 로그인 감지, 로그인 시 동기화 |
 | `src/lib/supabase/{client,server}.ts` | Supabase 클라이언트 (값이 없으면 꺼짐) |
-| `src/app/login/page.tsx`, `src/components/LoginForm.tsx` | GitHub · 이메일 매직링크 |
+| `src/app/login/page.tsx`, `src/components/LoginForm.tsx` | GitHub · Google · 이메일 매직링크 |
 | `src/app/auth/callback/route.ts` | 로그인 후 돌아오는 곳 (세션 쿠키 설정) |
 | `src/middleware.ts` | 요청마다 세션 토큰 갱신 (만료로 로그인이 풀리지 않게) |
 | `src/app/dashboard/page.tsx`, `src/components/Dashboard.tsx` | 내 학습 |

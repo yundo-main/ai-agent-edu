@@ -34,12 +34,21 @@ Supabase 값이 없어도 사이트는 뜬다 (로그인만 꺼지고 진도는 
      - Homepage URL: `https://<프로젝트>.vercel.app`
      - Authorization callback URL: `https://<supabase프로젝트>.supabase.co/auth/v1/callback`
      - 발급된 Client ID / Secret을 Supabase GitHub provider에 입력
+   - Google: [Google Cloud Console](https://console.cloud.google.com) → **APIs & Services**
+     1. **OAuth consent screen** — 앱 이름 `Agent-edu`, 사용자 유형 External, 지원 이메일 입력.
+        범위는 기본(`email`, `profile`, `openid`)만 쓴다. 테스트 중에는 테스트 사용자만 로그인할 수 있으니, 공개하려면 **게시(Publish)** 한다.
+     2. **Credentials → Create credentials → OAuth client ID** → 유형 *Web application*
+        - Authorized JavaScript origins: `https://<프로젝트>.vercel.app`, `http://localhost:3000`
+        - Authorized redirect URIs: `https://<supabase프로젝트>.supabase.co/auth/v1/callback`
+     3. 발급된 Client ID / Client Secret을 Supabase → Authentication → Providers → **Google**에 입력하고 켠다.
+   - 켜지 않은 제공자의 버튼을 누르면 로그인 화면에 `Unsupported provider` 오류가 표시된다. 두 제공자를 모두 켜 둔다.
 6. Vercel → **Deployments → 최신 배포 ⋯ → Redeploy**
    `NEXT_PUBLIC_` 값은 빌드할 때 코드에 들어가므로, 값을 넣거나 바꾼 뒤에는 반드시 다시 배포한다.
 
 ## 3. 확인
 
-- `/login` 화면이 "로그인이 아직 설정되지 않았어요"가 아니라 GitHub·이메일 버튼을 보여 주는가
+- `/login` 화면이 "로그인을 준비 중이에요"가 아니라 GitHub · Google 버튼과 이메일 입력칸을 보여 주는가
+- GitHub · Google 각각으로 로그인했을 때 `profiles`에 이름·아바타가 채워지는가
 - 로그인 후 `/dashboard`에 "계정에 저장됨"이 표시되는가
 - 레슨 완료 표시 → 다른 브라우저에서 로그인했을 때 진도가 보이는가
 

@@ -36,7 +36,8 @@ create trigger profiles_updated_at
   before update on public.profiles
   for each row execute function public.set_updated_at();
 
--- 가입 시 프로필 생성: GitHub 로그인이면 이름·아바타를 가져오고, 이메일 로그인이면 @ 앞부분을 이름으로
+-- 가입 시 프로필 생성: GitHub·Google 로그인이면 이름·아바타를 가져오고, 이메일 로그인이면 @ 앞부분을 이름으로
+-- (GitHub: full_name·user_name·avatar_url / Google: full_name·name·avatar_url·picture)
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
@@ -49,10 +50,11 @@ begin
     new.id,
     left(coalesce(
       new.raw_user_meta_data ->> 'full_name',
+      new.raw_user_meta_data ->> 'name',
       new.raw_user_meta_data ->> 'user_name',
       split_part(new.email, '@', 1)
     ), 50),
-    left(new.raw_user_meta_data ->> 'avatar_url', 500)
+    left(coalesce(new.raw_user_meta_data ->> 'avatar_url', new.raw_user_meta_data ->> 'picture'), 500)
   )
   on conflict (id) do nothing;
   return new;
@@ -67,8 +69,8 @@ create trigger on_auth_user_created
 -- 이미 가입한 사용자도 프로필을 채워 둔다
 insert into public.profiles (id, display_name, avatar_url)
 select u.id,
-       left(coalesce(u.raw_user_meta_data ->> 'full_name', u.raw_user_meta_data ->> 'user_name', split_part(u.email, '@', 1)), 50),
-       left(u.raw_user_meta_data ->> 'avatar_url', 500)
+       left(coalesce(u.raw_user_meta_data ->> 'full_name', u.raw_user_meta_data ->> 'name', u.raw_user_meta_data ->> 'user_name', split_part(u.email, '@', 1)), 50),
+       left(coalesce(u.raw_user_meta_data ->> 'avatar_url', u.raw_user_meta_data ->> 'picture'), 500)
 from auth.users u
 on conflict (id) do nothing;
 
