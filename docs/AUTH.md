@@ -23,6 +23,8 @@
 
 ## Supabase 설정 (최초 1회)
 
+> Vercel 배포 환경은 `docs/DEPLOY.md`를 따른다. 아래는 로컬 개발 기준이다.
+
 1. [supabase.com](https://supabase.com)에서 프로젝트를 만든다.
 2. **SQL Editor**에서 `supabase/migrations/0001_progress.sql` 내용을 실행한다 (테이블 + RLS).
 3. **Project Settings → API**에서 값을 복사해 `.env.local`에 넣는다.
@@ -52,5 +54,6 @@
 | `src/lib/supabase/{client,server}.ts` | Supabase 클라이언트 (값이 없으면 꺼짐) |
 | `src/app/login/page.tsx`, `src/components/LoginForm.tsx` | GitHub · 이메일 매직링크 |
 | `src/app/auth/callback/route.ts` | 로그인 후 돌아오는 곳 (세션 쿠키 설정) |
+| `src/middleware.ts` | 요청마다 세션 토큰 갱신 (만료로 로그인이 풀리지 않게) |
 | `src/app/dashboard/page.tsx`, `src/components/Dashboard.tsx` | 내 학습 |
 | `supabase/migrations/0001_progress.sql` | 테이블 + RLS |
